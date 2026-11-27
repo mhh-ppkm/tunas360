@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tunas360 | Pemantauan Perkembangan & Kesihatan Awal Kanak-kanak</title>
+<meta name="theme-color" content="#0E6E6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tunas360">
+<meta name="application-name" content="Tunas360">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF5F3;--card:#FFFFFF;--card2:#F7FBFA;--ink:#16323A;--mute:#5C7279;--line:#D5E3E0;
+  --teal:#0E6E6B;--teal2:#D3ECE9;--sun:#E9A21F;--sun2:#FCEFCF;--berry:#C4456B;--berry2:#F8DCE4;
+  --sky:#3E8ED0;--leaf:#4E9A4A;--plum:#7A4FA0;--onteal:#FFFFFF;
+  --shadow:0 1px 0 rgba(22,50,58,.06),0 6px 18px -10px rgba(22,50,58,.25);
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1E22;--card:#172A2F;--card2:#1B3136;--ink:#E6F1EF;--mute:#9DB3B5;--line:#28423F;
+    --teal:#4FC1B9;--teal2:#1A403D;--sun:#F4BE4E;--sun2:#3A3220;--berry:#EE7D9D;--berry2:#3D2230;
+    --sky:#79B8EA;--leaf:#86C67F;--plum:#B791DA;--onteal:#0F1E22;
+    --shadow:0 1px 0 rgba(0,0,0,.2),0 8px 20px -12px rgba(0,0,0,.6);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1E22;--card:#172A2F;--card2:#1B3136;--ink:#E6F1EF;--mute:#9DB3B5;--line:#28423F;
+  --teal:#4FC1B9;--teal2:#1A403D;--sun:#F4BE4E;--sun2:#3A3220;--berry:#EE7D9D;--berry2:#3D2230;
+  --sky:#79B8EA;--leaf:#86C67F;--plum:#B791DA;--onteal:#0F1E22;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#fff}
+h1,h2,h3,h4{font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;line-height:1.15;margin:0}
+p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;margin:.35em 0}
+a{color:var(--teal)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:8px}
+.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;direction:rtl}
+
+.band{background:#fff;border-bottom:4px solid #e9741b;color:#1f2a30}
+.band-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 18px}
+.band img{display:block;height:42px;width:auto;flex:none}
+.band-txt{font-weight:700;font-size:13.5px;border-left:2px solid #e3e6e8;padding-left:14px;line-height:1.3}
+.band-txt span,.band-auth span{display:block;font-weight:400;font-size:12px;color:#5b6870}
+.band-auth{margin-left:auto;text-align:right;font-weight:700;font-size:13.5px;line-height:1.3;white-space:nowrap}
+@media (max-width:640px){.band-in{gap:10px;padding:8px 12px}.band img{height:32px}.band-txt{display:none}.band-auth{font-size:11.5px}.band-auth span{font-size:10.5px}}
+
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 110px}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.mark{flex:none;display:block}
+.top h1{font-size:23px;font-weight:800;color:var(--teal)}
+.top .sub{font-size:12px;color:var(--mute)}
+.tools{display:flex;align-items:center;gap:6px;flex:none}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--leaf);animation:pulse 2s infinite}
+.live.demo i{background:var(--sun);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(78,154,74,.5)}70%{box-shadow:0 0 0 8px rgba(78,154,74,0)}100%{box-shadow:0 0 0 0 rgba(78,154,74,0)}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+.ghost{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12.5px;color:var(--mute);white-space:nowrap;min-height:34px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:none;background:none;padding:6px 9px;font-size:12px;font-weight:600;color:var(--mute);min-height:34px}
+.lang button.on{background:var(--teal);color:var(--onteal)}
+@media (max-width:400px){.live span{display:none}.top h1{font-size:20px}}
+@media (max-width:560px){.top{flex-wrap:wrap;row-gap:8px}.top>.grow{flex:1 1 calc(100% - 52px)}.tools{margin-left:auto}.top h1.nm{white-space:normal;overflow:visible;line-height:1.1}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.card.flat{box-shadow:none;background:var(--card2)}
+.sec{font-family:"Baloo 2",sans-serif;font-size:19px;font-weight:700;margin:18px 2px 8px;display:flex;align-items:center;gap:8px}
+.sec small{font-family:"Lexend",sans-serif;font-size:12px;font-weight:400;color:var(--mute);margin-left:auto;white-space:nowrap}
+.muted{color:var(--mute);font-size:13px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap;flex:none}
+.chip.on{background:var(--teal);color:var(--onteal);border-color:var(--teal)}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:none;background:none;border-radius:11px;padding:8px 4px;font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.seg button.on{background:var(--card);color:var(--teal);box-shadow:var(--shadow)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--teal2);color:var(--teal);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tag.warn{background:var(--berry2);color:var(--berry)}
+.tag.sun{background:var(--sun2);color:var(--sun)}
+.tag.off{background:var(--line);color:var(--mute)}
+.tag.ok{background:var(--leaf);color:#fff}
+.btn{border:none;border-radius:12px;padding:10px 14px;background:var(--teal);color:var(--onteal);font-weight:500;white-space:nowrap;min-height:42px}
+.btn.alt{background:var(--teal2);color:var(--teal)}
+.btn.warn{background:var(--berry2);color:var(--berry)}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:10px;min-height:34px}
+.btn.wide{width:100%}
+.av{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--sun2)}
+.av.big{width:64px;height:64px;font-size:36px;border-radius:20px}
+.av.sm{width:34px;height:34px;font-size:19px;border-radius:11px}
+
+.hero{display:flex;gap:14px;align-items:center;padding:8px 2px 4px}
+.hero h1{font-size:30px;font-weight:800;color:var(--teal);letter-spacing:-.01em}
+.hero .tl2{font-size:12.5px;color:var(--mute)}
+.intro{color:var(--mute);margin:10px 2px 0}
+.roles{display:grid;gap:12px;margin-top:14px}
+.role{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.role .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px}
+.role h3{font-size:20px}
+.role p{font-size:13px;color:var(--mute);margin:2px 0 0}
+.role.on{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+form .f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+form label,.lbl{font-size:12.5px;color:var(--mute)}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two>*{min-width:0}
+.err{color:var(--berry);font-size:13px;margin:4px 0 8px}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
+.stat b{display:block;font-family:"Baloo 2",sans-serif;font-size:30px;line-height:1;color:var(--teal)}
+.stat span{font-size:12px;color:var(--mute)}
+.stat.warn b{color:var(--berry)}
+.bar{height:10px;border-radius:99px;background:var(--teal2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.sbar{margin:9px 0}
+.sbar .row{gap:8px;font-size:13.5px}
+
+.kid{padding:12px}
+.kid .nmline{font-weight:600;font-size:15.5px}
+.nmline.nm,.wn{white-space:normal;overflow:visible;word-break:normal;overflow-wrap:normal}
+.plain{background:none;border:none;text-align:left;padding:0;min-width:0}
+.qlog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.qlog button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:6px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;overflow:hidden;min-width:0}
+.qlog button span{font-size:19px;line-height:1.2}
+
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:52px 30px 1fr;gap:6px;padding:8px 0;border-bottom:1px dashed var(--line);align-items:start}
+.tl li:last-child{border-bottom:none}
+.tl .t{font-size:12.5px;color:var(--mute);padding-top:2px;white-space:nowrap}
+.tl .e{font-size:19px;line-height:1.2}
+.tl .x{min-width:0}
+.tl .x b{font-weight:600}
+.tl .x div{font-size:12.5px;color:var(--mute);text-align:justify}
+.tl li.flag .x b{color:var(--berry)}
+
+.ringwrap{display:flex;gap:16px;align-items:center}
+.ring{flex:none}
+.legend{display:grid;gap:4px;font-size:12.5px;min-width:0;flex:1}
+.legend div{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.legend span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ms:last-child{border-bottom:none}
+.ms .dot{flex:none;width:10px;border-radius:6px}
+.ms .t{font-weight:500}
+.ms p{font-size:12.5px;color:var(--mute);margin:3px 0 0}
+.ms.dim{opacity:.6}
+.tri{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.tri button{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:5px 10px;font-size:12.5px;white-space:nowrap;min-height:34px}
+.tri button.on.y{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.tri button.on.s{background:var(--sun);border-color:var(--sun);color:#16323A}
+.tri button.on.b{background:var(--line)}
+
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:none}
+.vx{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.vx:last-child{border-bottom:none}
+.vx .age{width:66px;flex:none;font-size:12px;color:var(--mute);white-space:nowrap}
+.vx input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--teal)}
+
+.post h3{font-size:18px}
+.post .meta{font-size:12px;color:var(--mute);margin:2px 0 6px}
+.steps{margin:6px 0 0;padding-left:20px;font-size:13.5px}
+.steps li{margin:3px 0;text-align:justify}
+
+.hij{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;direction:rtl}
+.hij div{background:var(--card2);border:1px solid var(--line);border-radius:12px;text-align:center;padding:6px 2px}
+.hij b{display:block;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:26px;line-height:1.5;font-weight:700;color:var(--teal)}
+.hij span{display:block;font-size:10.5px;color:var(--mute);direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.player{text-align:center}
+.player .stage{background:linear-gradient(var(--card2),var(--card2));border:1px solid var(--line);border-radius:18px;padding:10px;display:grid;place-items:center;min-height:170px}
+.player .big{font-size:84px;line-height:1.1}
+.player h3{font-size:22px;margin-top:10px}
+.player .arb{font-size:30px;margin:6px 0 2px;color:var(--teal);line-height:1.6}
+.player .rum{font-size:14px;color:var(--mute);font-style:italic}
+.player p{max-width:46ch;margin:6px auto 0}
+.dots{display:flex;gap:5px;justify-content:center;margin:12px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--teal);width:20px;border-radius:9px}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.chat{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:4px}
+.bub{max-width:82%;padding:8px 12px;border-radius:16px;background:var(--card2);border:1px solid var(--line);font-size:14px;overflow-wrap:break-word}
+.bub p{margin:0;text-align:left}
+.bub small{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+.bub.me{align-self:flex-end;background:var(--teal);color:var(--onteal);border-color:var(--teal)}
+.bub.me small{color:inherit;opacity:.8}
+.send{display:flex;gap:8px;margin-top:10px}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav div{display:flex;max-width:760px;width:100%}
+.nav button{flex:1;background:none;border:none;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--mute);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nav button span{font-size:21px;line-height:1.3}
+.nav button.on{color:var(--teal);font-weight:600}
+
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(10,25,30,.45);display:flex;align-items:flex-end;justify-content:center}
+.scrim.top2{z-index:45}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+@media (min-width:600px){.scrim{align-items:center}.sheet{border-radius:22px}}
+.sheet h2{font-size:22px;margin-bottom:4px}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13.5px;max-width:92vw;text-align:center}
+.foot{margin:26px 0 0;text-align:center;font-size:11.5px;color:var(--mute)}
+.foot button{background:none;border:none;color:var(--teal);font-size:12.5px;font-weight:600;padding:6px;margin-bottom:4px}
+.empty{text-align:center;color:var(--mute);padding:18px 8px;font-size:13.5px}
+.empty b{display:block;font-size:28px}
+.ol{margin:6px 0 0;padding-left:20px}
+.ol li{margin:5px 0;text-align:justify}
+svg text{font-family:"Lexend",sans-serif}
+.demo{border:2px dashed #E9A21F;background:var(--sun2);border-radius:16px;padding:12px;margin:4px 0 12px}
+.drow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(233,162,31,.45)}
+.drow:last-of-type{border-bottom:none}
+.pill{background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--mute)}
+.cred{min-width:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.cred .sep{color:var(--mute)}
+.cred small{display:block;font-family:"Lexend",sans-serif;font-size:11.5px;color:var(--mute);overflow-wrap:normal}
+@media (max-width:380px){.drow{grid-template-columns:1fr auto}.drow .pill{grid-column:1/-1;justify-self:start}}
+.tspot{position:fixed;z-index:55;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,25,30,.58);outline:3px solid var(--sun);outline-offset:2px;pointer-events:none;transition:top .2s,left .2s,width .2s,height .2s}
+.tdim{position:fixed;inset:0;z-index:55;background:rgba(10,25,30,.58);pointer-events:none}
+.tcard{position:fixed;left:12px;right:12px;max-width:430px;margin:0 auto;z-index:56;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 14px 12px;box-shadow:0 12px 40px -8px rgba(0,0,0,.45);border:1px solid var(--line)}
+.tcard .stg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.tcard .stg b{background:var(--sun2);color:var(--sun);border-radius:999px;padding:2px 9px;font-weight:600;white-space:nowrap;max-width:70%;overflow:hidden;text-overflow:ellipsis}
+.tcard h3{font-size:19px;margin:6px 0 2px}
+.tcard .tb{display:flex;gap:8px;margin-top:10px}
+.tcard .tb .btn{flex:1}
+.tcard .tl3{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.tcard .tl3 button{background:none;border:none;color:var(--mute);font-size:12.5px;padding:6px 2px;text-decoration:underline}
+.tprog{height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
+.tprog i{display:block;height:100%;background:var(--sun)}
+.fab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:26;width:48px;height:48px;border-radius:50%;border:none;background:var(--sun);color:#16323A;font-size:22px;font-weight:700;box-shadow:0 6px 18px -6px rgba(0,0,0,.45)}
+.fab.lo{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.gstage{border-left:4px solid var(--sun);padding:2px 0 2px 12px;margin:12px 0}
+.gstage ol{margin:6px 0 8px;padding-left:20px;font-size:13.5px}
+.gstage li{margin:3px 0;text-align:justify}
+.switch{display:flex;align-items:center;gap:10px;width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left}
+.switch i{flex:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.switch.on i{background:var(--teal)}
+.switch.on i::after{left:21px}
+@media (prefers-reduced-motion:reduce){.tspot,.switch i,.switch i::after{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" role="banner"><div class="band-in">
+  <img src="usm-apex.png" alt="Universiti Sains Malaysia, APEX" width="290" height="68">
+  <div class="band-txt" id="bandTxt">Pusat Pengajian Kejuruteraan Mekanik<span>Kampus Kejuruteraan, 14300 Nibong Tebal, Pulau Pinang</span></div>
+  <div class="band-auth">Ir. Ts. Dr. Muhammad Hafiz HASSAN<span id="bandRole">Pembangun aplikasi</span></div>
+</div></header>
+<main id="app" class="wrap" aria-live="polite"></main>
+<nav class="nav" id="nav" hidden></nav>
+<div id="layer"></div>
+<div id="fabbox"></div>
+<div id="tour"></div>
+
+<script>
+/* ===== language ===== */
+const S={lang:'ms'};
+const L=(ms,en)=>S.lang==='en'?en:ms;
+const tx=p=>Array.isArray(p)?(S.lang==='en'?p[1]:p[0]):p;
+
+/* ===== development content ===== */
+const DOM={
+  F:{n:['Fizikal & Psikomotor','Physical & Psychomotor'],c:'var(--leaf)'},
+  B:{n:['Bahasa & Komunikasi','Language & Communication'],c:'var(--sky)'},
+  K:{n:['Kognitif','Cognitive'],c:'var(--sun)'},
+  S:{n:['Sosio-Emosi','Social-Emotional'],c:'var(--berry)'},
+  R:{n:['Kerohanian & Moral','Spiritual & Moral'],c:'var(--teal)'},
+  C:{n:['Kreativiti & Estetika','Creativity & Aesthetics'],c:'var(--plum)'}
+};
+const BANDS=[
+  {k:'b1',n:['2–6 bulan','2–6 months'],max:6},{k:'b2',n:['6–12 bulan','6–12 months'],max:12},
+  {k:'b3',n:['12–18 bulan','12–18 months'],max:18},{k:'b4',n:['18–24 bulan','18–24 months'],max:24},
+  {k:'b5',n:['2–3 tahun','2–3 years'],max:36},{k:'b6',n:['3–4 tahun','3–4 years'],max:48},{k:'b7',n:['4–5 tahun','4–5 years'],max:999}
+];
+const ROOMS={r0:['Bilik Bayi (2–12 bln)','Baby Room (2–12 mo)'],r1:['Bilik Todler (1–3 thn)','Toddler Room (1–3 yr)'],r2:['Bilik Prasekolah (3–5 thn)','Preschool Room (3–5 yr)']};
+const RK=Object.keys(ROOMS);
+const BROOM={b1:'r0',b2:'r0',b3:'r1',b4:'r1',b5:'r1',b6:'r2',b7:'r2'};
+const roomKey=v=>{if(ROOMS[v])return v;const k=RK.find(r=>ROOMS[r][0]===v||ROOMS[r][1]===v);return k||null};
+const roomName=v=>{const k=roomKey(v);return k?tx(ROOMS[k]):L('Semua bilik','All rooms')};
+
+const MS=[
+ ['b1','F','Mengangkat kepala dan dada ketika meniarap','Buat masa meniarap (tummy time) 3 hingga 5 minit, beberapa kali sehari, dengan wajah anda di hadapannya.','Lifts head and chest during tummy time','Give 3 to 5 minutes of tummy time several times a day, with your face in front of baby.'],
+ ['b1','B','Mengeluarkan bunyi "aa", "oo" dan ketawa','Balas setiap bunyi bayi seolah-olah sedang berbual. Berhenti seketika dan beri dia giliran.','Coos ("aa", "oo") and laughs','Answer every sound as if you are chatting. Pause and give baby a turn.'],
+ ['b1','K','Mata mengikut objek yang bergerak','Gerakkan mainan berwarna terang perlahan-lahan dari kiri ke kanan, kira-kira 30 cm dari mukanya.','Follows moving objects with the eyes','Move a brightly coloured toy slowly from left to right, about 30 cm from the face.'],
+ ['b1','S','Senyum apabila melihat wajah yang dikenali','Main muka-ke-muka setiap hari. Sebut namanya dan senyum.','Smiles at familiar faces','Play face to face every day. Say baby\u2019s name and smile.'],
+ ['b1','R','Tenang apabila mendengar suara atau alunan lembut pengasuh','Alunkan lagu, selawat atau zikir lembut sebagai rutin sebelum tidur.','Calms to a caregiver\u2019s voice or gentle singing','Sing a soft song or recitation as a bedtime routine.'],
+ ['b1','C','Menggenggam dan menggoncang mainan berbunyi','Letak mainan gemerincing di tangannya dan biar dia meneroka bunyinya.','Grasps and shakes a rattle','Place a rattle in baby\u2019s hand and let them explore the sound.'],
+ ['b2','F','Duduk tanpa sokongan dan mula merangkak','Sediakan ruang lantai yang selamat dan letak mainan sedikit jauh supaya dia bergerak mencapainya.','Sits without support and starts to crawl','Clear a safe floor area and place toys a little out of reach so baby moves to get them.'],
+ ['b2','B','Menyebut suku kata berulang seperti "ma-ma", "ba-ba"','Namakan objek harian dengan jelas semasa mandi, makan dan bersiap.','Babbles repeated syllables like "ma-ma", "ba-ba"','Name everyday objects clearly during bath, meals and dressing.'],
+ ['b2','K','Mencari mainan yang disorok','Sorok mainan di bawah kain kecil di depan matanya, kemudian galakkan dia mencarinya.','Looks for a hidden toy','Hide a toy under a small cloth while baby watches, then encourage them to find it.'],
+ ['b2','S','Mengenali pengasuh dan berhati-hati dengan orang asing','Buat rutin ucap selamat tinggal yang sama setiap pagi di taska.','Knows caregivers and is wary of strangers','Use the same goodbye routine every morning at drop-off.'],
+ ['b2','R','Meniru lambaian tangan dan bersalam','Tunjuk cara bersalam dan melambai setiap kali tetamu datang atau pulang.','Copies waving and hand-shaking (salam)','Show how to salam and wave whenever guests arrive or leave.'],
+ ['b2','C','Mengetuk dua objek untuk menghasilkan bunyi','Beri periuk plastik dan sudu kayu sebagai "dram" pertama.','Bangs two objects together to make sound','Offer a plastic pot and wooden spoon as a first "drum".'],
+ ['b3','F','Berjalan sendiri beberapa langkah','Pegang kedua-dua tangannya dan berjalan bersama di atas lantai rata tanpa kasut.','Walks a few steps alone','Hold both hands and walk together barefoot on a flat floor.'],
+ ['b3','B','Menyebut 3 hingga 5 perkataan bermakna','Ulang perkataan yang dia cuba sebut dengan sebutan betul, tanpa memarahi.','Says 3 to 5 meaningful words','Repeat the word your child tries to say, correctly and kindly.'],
+ ['b3','K','Memasukkan dan mengeluarkan objek dari bekas','Beri bekas berlubang dan blok kecil (lebih besar daripada mulutnya).','Puts objects in and out of a container','Offer a container with a hole and blocks larger than the child\u2019s mouth.'],
+ ['b3','S','Menunjukkan objek kepada orang dewasa untuk berkongsi minat','Respon setiap kali dia menunjuk sesuatu: "Ya, itu kucing!"','Points to share interest with an adult','Respond every time they point: "Yes, that\u2019s a cat!"'],
+ ['b3','R','Meniru ucapan "terima kasih" melalui isyarat atau perkataan','Jadi contoh: ucap terima kasih kepadanya setiap kali dia menghulur barang.','Copies "thank you" with a gesture or word','Model it: thank your child every time they hand you something.'],
+ ['b3','C','Menconteng dengan krayon besar','Tampal kertas besar di lantai dan biarkan dia menconteng bebas.','Scribbles with a chunky crayon','Tape a large sheet of paper to the floor and let them scribble freely.'],
+ ['b4','F','Berlari dan menendang bola','Main tendang bola lembut di taman atau koridor yang lapang.','Runs and kicks a ball','Play gentle ball-kicking in the park or an open corridor.'],
+ ['b4','B','Menggabungkan dua perkataan, contohnya "nak susu"','Kembangkan ayatnya: bila dia kata "nak susu", balas "Adik nak susu sejuk?"','Combines two words, e.g. "want milk"','Expand their words: when they say "want milk", reply "You want cold milk?"'],
+ ['b4','K','Menyusun 4 blok dan kenal bahagian badan','Nyanyi lagu bahagian badan sambil menyentuh kepala, bahu, lutut dan kaki.','Stacks 4 blocks and knows body parts','Sing a body-parts song while touching head, shoulders, knees and toes.'],
+ ['b4','S','Mahu melakukan sendiri dan menunjukkan pelbagai emosi','Beri pilihan mudah ("baju merah atau biru?") dan namakan perasaannya.','Wants to do things alone; shows many emotions','Offer simple choices ("red or blue shirt?") and name their feelings.'],
+ ['b4','R','Mengikut rutin berdoa atau bersyukur sebelum makan','Jadikan rutin bersyukur atau berdoa sebelum makan sebagai amalan keluarga.','Joins a prayer or thanks routine before meals','Make giving thanks before meals a family habit.'],
+ ['b4','C','Bergerak dan menyanyi mengikut lagu','Pasang lagu kanak-kanak dan menari bersama selama 5 minit.','Moves and sings along to songs','Play children\u2019s songs and dance together for 5 minutes.'],
+ ['b5','F','Melompat dengan dua kaki dan menaiki tangga','Main lompat katak di atas garisan pita pelekat di lantai.','Jumps with both feet and climbs stairs','Play frog jumps over tape lines on the floor.'],
+ ['b5','B','Bercakap dalam ayat 3 hingga 4 perkataan dan menyebut nama sendiri','Tanya soalan terbuka semasa membaca buku bergambar: "Apa kucing itu buat?"','Speaks in 3 to 4 word sentences and says own name','Ask open questions while reading picture books: "What is the cat doing?"'],
+ ['b5','K','Memadankan warna dan bentuk, menyiapkan teka-teki 3 hingga 4 keping','Asingkan stokin atau penutup botol mengikut warna bersama-sama.','Matches colours and shapes; does 3 to 4 piece puzzles','Sort socks or bottle caps by colour together.'],
+ ['b5','S','Bergilir-gilir dengan bantuan orang dewasa','Main permainan bergilir ringkas seperti menggolek bola antara dua orang.','Takes turns with adult help','Play simple turn-taking games like rolling a ball back and forth.'],
+ ['b5','R','Memberi salam dan berterima kasih tanpa digesa','Puji secara spesifik setiap kali dia berbuat demikian sendiri.','Greets and says thank you without prompting','Praise specifically each time they do it on their own.'],
+ ['b5','C','Bermain peranan, contohnya masak-masak','Sediakan peralatan dapur mainan dan jadi "pelanggan" restorannya.','Pretend play, e.g. cooking','Set up a toy kitchen and be a "customer" at their restaurant.'],
+ ['b6','F','Mengayuh basikal roda tiga dan memegang pensel dengan genggaman tripod awal','Beri krayon pendek atau pensel tebal supaya jari membentuk genggaman tiga jari.','Pedals a tricycle; early tripod pencil grip','Give short crayons or thick pencils so fingers form a three-finger grip.'],
+ ['b6','B','Bercerita ringkas dan bertanya "kenapa"','Minta dia ceritakan semula aktiviti di taska semasa dalam kereta.','Tells short stories and asks "why"','Ask them to retell their day during the car ride home.'],
+ ['b6','K','Mengira hingga 5 objek dan mengenal 3 hingga 4 warna','Kira anak tangga, buah atau kereta yang lalu bersama-sama.','Counts 5 objects and knows 3 to 4 colours','Count stairs, fruit or passing cars together.'],
+ ['b6','S','Bermain bersama rakan dan berkongsi mainan','Atur sesi bermain dengan sepupu atau jiran dan bantu dia berkongsi.','Plays with friends and shares toys','Arrange playdates with cousins or neighbours and help them share.'],
+ ['b6','R','Membezakan perbuatan baik dan tidak baik serta meminta maaf','Bincang watak dalam buku cerita: "Betul ke apa dia buat?"','Tells right from wrong and says sorry','Discuss storybook characters: "Was that the right thing to do?"'],
+ ['b6','C','Melukis bulatan dan orang ringkas (kepala dan kaki)','Lukis bersama potret keluarga dan tampal di peti sejuk.','Draws circles and simple people (head and legs)','Draw a family portrait together and stick it on the fridge.'],
+ ['b7','F','Berdiri sebelah kaki 5 saat dan menggunting garisan lurus','Sediakan gunting kanak-kanak dan jalur kertas bergaris untuk digunting.','Stands on one foot for 5 seconds; cuts a straight line','Provide child scissors and lined paper strips to cut.'],
+ ['b7','B','Mengenal huruf namanya dan bercakap dalam ayat lengkap','Tulis namanya dengan huruf besar dan minta dia cari huruf yang sama pada label di rumah.','Knows the letters of own name; speaks in full sentences','Write their name in capitals and ask them to find the same letters on labels at home.'],
+ ['b7','K','Mengira hingga 10 dan menyusun urutan kejadian','Susun 3 keping gambar aktiviti pagi (bangun, mandi, makan) mengikut turutan.','Counts to 10 and orders events in sequence','Arrange 3 pictures of the morning routine (wake, bath, eat) in order.'],
+ ['b7','S','Mengikut peraturan permainan dan menyatakan perasaan dengan kata-kata','Main permainan papan mudah dan bincang perasaan menang atau kalah.','Follows game rules and uses words for feelings','Play a simple board game and talk about winning and losing.'],
+ ['b7','R','Mengamalkan nilai murni: bersyukur, menghormati orang tua, membantu','Beri tugasan kecil seperti menyusun selipar dan berterima kasih atas bantuannya.','Practises good values: gratitude, respect, helping','Give small chores like arranging slippers and thank them for helping.'],
+ ['b7','C','Melukis gambar yang bercerita dan mencipta pergerakan sendiri','Minta dia lukis hujung minggu dan ceritakan lukisan itu kepada anda.','Draws pictures that tell a story; invents movements','Ask them to draw their weekend and tell you about it.']
+].map((m,i)=>({k:m[0]+m[1]+(i%6),b:m[0],d:m[1],t:[m[2],m[4]],h:[m[3],m[5]]}));
+
+const LIB=[
+ {id:'L01',b:'b1',d:'F',min:10,t:['Cermin meniarap','Mirror tummy time'],bahan:['Tikar lembut, cermin keselamatan tidak pecah','Soft mat, shatterproof safety mirror'],o:['Menguatkan otot leher dan bahu sambil bayi teruja melihat wajahnya sendiri.','Strengthens neck and shoulder muscles while baby enjoys their own reflection.'],l:[['Baringkan bayi meniarap di atas tikar.','Letak cermin kira-kira 20 cm di hadapannya.','Bercakap dan senyum dari belakang cermin.','Hentikan bila bayi menunjukkan tanda penat.'],['Lay baby on the tummy on the mat.','Place the mirror about 20 cm in front.','Talk and smile from behind the mirror.','Stop when baby shows signs of tiredness.']]},
+ {id:'L02',b:'b1',d:'B',min:5,t:['Berbual dengan bayi','Baby conversations'],bahan:['Tiada','None'],o:['Membina asas giliran bercakap dan perhatian kepada suara.','Builds the basics of turn-taking and attention to voices.'],l:[['Pandang mata bayi dan sebut namanya.','Tiru bunyi yang bayi keluarkan.','Tunggu 3 saat untuk bayi "membalas".'],['Look into baby\u2019s eyes and say their name.','Copy the sounds baby makes.','Wait 3 seconds for baby to "reply".']]},
+ {id:'L03',b:'b2',d:'K',min:10,t:['Ci-cak-ba sorok mainan','Peekaboo hidden toy'],bahan:['Kain kecil, mainan kegemaran','Small cloth, favourite toy'],o:['Melatih konsep ketekalan objek dan ingatan awal.','Practises object permanence and early memory.'],l:[['Tunjuk mainan kepada bayi.','Tutup separuh dengan kain, kemudian sepenuhnya.','Galakkan bayi menarik kain.','Raikan bila mainan dijumpai.'],['Show the toy to baby.','Cover it halfway with the cloth, then fully.','Encourage baby to pull the cloth.','Celebrate when the toy is found.']]},
+ {id:'L04',b:'b2',d:'C',min:10,t:['Orkestra dapur','Kitchen orchestra'],bahan:['Periuk plastik, sudu kayu, botol berisi beras (tutup rapat)','Plastic pots, wooden spoon, sealed bottle with rice'],o:['Meneroka bunyi, sebab-akibat dan koordinasi tangan.','Explores sound, cause and effect, and hand coordination.'],l:[['Susun alat di hadapan bayi yang duduk.','Tunjuk cara mengetuk perlahan dan kuat.','Ikut rentak lagu ringkas.'],['Set the items in front of the seated baby.','Show soft and loud tapping.','Follow the beat of a simple song.']]},
+ {id:'L05',b:'b3',d:'F',min:15,t:['Laluan merangkak dan berjalan','Crawl and walk course'],bahan:['Kusyen, terowong kain, pita lantai','Cushions, fabric tunnel, floor tape'],o:['Melatih keseimbangan, kekuatan kaki dan perancangan pergerakan.','Trains balance, leg strength and movement planning.'],l:[['Bina laluan pendek dengan kusyen.','Bimbing anak melalui setiap halangan.','Ulang dengan kurang bantuan setiap pusingan.'],['Build a short course with cushions.','Guide the child through each obstacle.','Repeat with less help each round.']]},
+ {id:'L06',b:'b3',d:'B',min:10,t:['Buku sentuh dan sebut','Touch-and-say book'],bahan:['Buku papan bergambar haiwan','Board book with animal pictures'],o:['Menambah perbendaharaan kata melalui gambar dan bunyi.','Grows vocabulary through pictures and sounds.'],l:[['Duduk sebelah anak dan buka buku.','Sebut nama haiwan dan bunyinya.','Minta anak tunjuk "Mana lembu?"'],['Sit beside the child and open the book.','Say the animal\u2019s name and sound.','Ask the child to point: "Where is the cow?"']]},
+ {id:'L07',b:'b4',d:'K',min:15,t:['Menara blok warna','Colour block tower'],bahan:['Blok kayu pelbagai warna','Coloured wooden blocks'],o:['Melatih koordinasi mata-tangan dan pengenalan warna.','Builds eye-hand coordination and colour recognition.'],l:[['Bina menara 2 blok sebagai contoh.','Minta anak tambah satu blok setiap giliran.','Sebut warna setiap blok yang diletak.','Biarkan anak menjatuhkan menara dan bina semula.'],['Build a 2-block tower as an example.','Ask the child to add one block each turn.','Name the colour of each block placed.','Let the child knock it down and rebuild.']]},
+ {id:'L08',b:'b4',d:'S',min:10,t:['Kad muka perasaan','Feelings face cards'],bahan:['Kad gambar muka gembira, sedih, marah, takut','Cards with happy, sad, angry, scared faces'],o:['Mengenal dan menamakan emosi asas.','Recognises and names basic emotions.'],l:[['Tunjuk satu kad dan tiru mimik muka.','Tanya "Bila adik rasa macam ni?"','Akhiri dengan kad gembira.'],['Show one card and copy the face.','Ask "When do you feel like this?"','Finish with the happy card.']]},
+ {id:'L09',b:'b5',d:'F',min:15,t:['Lompat katak garisan','Frog jump lines'],bahan:['Pita pelekat berwarna','Coloured tape'],o:['Menguatkan otot kaki dan keseimbangan dua kaki.','Strengthens leg muscles and two-foot balance.'],l:[['Tampal 5 garisan di lantai, jarak 30 cm.','Tunjuk cara lompat dua kaki serentak.','Kira setiap lompatan bersama.'],['Tape 5 lines on the floor, 30 cm apart.','Show how to jump with both feet together.','Count each jump together.']]},
+ {id:'L10',b:'b5',d:'K',min:15,t:['Isih warna penutup botol','Bottle cap colour sort'],bahan:['Penutup botol besar, mangkuk berwarna','Large bottle caps, coloured bowls'],o:['Klasifikasi warna dan motor halus (genggaman jari).','Colour sorting and fine motor (finger grip).'],l:[['Campurkan penutup dalam satu bekas.','Minta anak isih ke mangkuk sama warna.','Kira jumlah dalam setiap mangkuk.'],['Mix the caps in one container.','Ask the child to sort them into matching bowls.','Count how many are in each bowl.']]},
+ {id:'L11',b:'b6',d:'C',min:20,t:['Cap jari pokok musim','Fingerprint season tree'],bahan:['Cat air boleh basuh, kertas A4 bergambar batang pokok','Washable paint, A4 paper with a tree trunk'],o:['Kreativiti, kawalan jari dan perbualan tentang alam.','Creativity, finger control and talking about nature.'],l:[['Tunjuk batang pokok kosong.','Anak cap jari untuk daun dan buah.','Minta anak ceritakan pokoknya.'],['Show the bare tree trunk.','The child fingerprints leaves and fruit.','Ask the child to describe their tree.']]},
+ {id:'L12',b:'b6',d:'B',min:15,t:['Kotak cerita misteri','Mystery story box'],bahan:['Kotak, 3 objek harian','Box, 3 everyday objects'],o:['Membina ayat, kosa kata deskriptif dan keyakinan bercakap.','Builds sentences, describing words and speaking confidence.'],l:[['Anak ambil satu objek tanpa melihat.','Minta dia terangkan rupa dan kegunaan.','Rakan meneka sebelum objek ditunjuk.'],['The child picks an object without looking.','Ask them to describe how it looks and what it does.','Friends guess before the object is shown.']]},
+ {id:'L13',b:'b7',d:'F',min:20,t:['Gunting jalan ke rumah','Cut the path home'],bahan:['Gunting kanak-kanak, kertas bergaris lurus dan berliku','Child scissors, paper with straight and wavy lines'],o:['Motor halus dan persediaan menulis.','Fine motor skills and writing readiness.'],l:[['Tunjuk genggaman gunting yang betul.','Mula dengan garisan lurus.','Naik ke garisan berliku bila bersedia.'],['Show the correct scissor grip.','Start with straight lines.','Move to wavy lines when ready.']]},
+ {id:'L14',b:'b7',d:'R',min:20,t:['Pokok terima kasih','Thank-you tree'],bahan:['Kertas warna berbentuk daun, pen','Leaf-shaped coloured paper, pen'],o:['Memupuk rasa syukur dan menghargai orang sekeliling.','Nurtures gratitude and appreciation of others.'],l:[['Setiap anak sebut satu perkara yang disyukuri.','Guru tulis pada daun.','Tampal pada "pokok" di dinding kelas.'],['Each child names one thing they are thankful for.','The teacher writes it on a leaf.','Stick it on the "tree" on the class wall.']]}
+];
+
+/* ===== syllabus ===== */
+const SUBJ={
+  Q:{n:['Al-Quran & Iqra\u2019','Quran & Iqra\u2019'],e:'📖',c:'var(--teal)'},
+  ST:{n:['Sains & Teknologi','Science & Technology'],e:'🔭',c:'var(--sky)'},
+  M:{n:['Matematik','Mathematics'],e:'🔢',c:'var(--sun)'},
+  SH:{n:['Sahsiah','Character'],e:'🤝',c:'var(--berry)'},
+  AS:{n:['Amali Solat','Solat Practice'],e:'🕌',c:'var(--leaf)'}
+};
+const SJ=Object.keys(SUBJ);
+const ART={
+  holo:{u:'https://claude.ai/artifact/8Zje3WQzPGWZQvd7J6NGyg',n:'Cara Membuat Piramid Hologram'},
+  asid:{u:'https://claude.ai/artifact/GSvHapJyhgSFJbm3Km5CDE',n:'Makmal Asid dan Alkali'},
+  laut:{u:'https://claude.ai/artifact/3ag4N9RZ9ye92zxzJfuBBr',n:'SAMUDERA 17: Ekspedisi Penjaga Laut'},
+  plane:{u:'https://claude.ai/artifact/8E9N6VBdk57xMwqnARMKT7',n:'How Engineers Make Aeroplanes Stronger'},
+  print:{u:'https://claude.ai/artifact/1ZB3WLUDiGQMPNuuacQMjd',n:'Spatial Lab: 3D Printing and Chemistry'},
+  tajwid:{u:'https://claude.ai/artifact/Fp7Uu7XY3h2WE4xCU4XGNK',n:'Tajwid Mula'}
+};
+const TOP=[
+ ['q1','Q',24,'Mendengar dan mengikut alunan surah lazim','Listens to and follows short surahs','Mainkan bacaan surah pendek semasa rutin pagi dan ajak anak mengikut.','Play short surah recitations in the morning routine and invite your child to follow.'],
+ ['q2','Q',30,'Doa harian: sebelum makan, sebelum tidur, masuk tandas','Daily du\u2019a: before eating, sleeping, entering the toilet','Baca doa bersama setiap kali sebelum makan dan tidur.','Recite the du\u2019a together before every meal and bedtime.'],
+ ['q3','Q',36,'Mengenal huruf hijaiyah alif hingga kho (Iqra\u2019 1)','Recognises hijaiyah letters alif to kho (Iqra\u2019 1)','Tunjuk 3 huruf sehari pada kad dan main "cari huruf".','Show 3 letters a day on cards and play "find the letter".'],
+ ['q4','Q',42,'Mengenal semua huruf hijaiyah','Recognises all hijaiyah letters','Tampal carta huruf di bilik dan sebut 5 huruf sebelum tidur.','Put a letter chart in the room and name 5 letters before bed.'],
+ ['q5','Q',42,'Membaca huruf berbaris atas (Iqra\u2019 2)','Reads letters with fathah (Iqra\u2019 2)','Ulang muka surat Iqra\u2019 yang sama 5 minit setiap hari.','Repeat the same Iqra\u2019 page for 5 minutes each day.'],
+ ['q6','Q',48,'Membaca baris bawah dan depan (Iqra\u2019 3)','Reads kasrah and dhammah (Iqra\u2019 3)','Bezakan bunyi "ba-bi-bu" sambil menunjuk mulut.','Contrast "ba-bi-bu" sounds while pointing to the mouth.'],
+ ['q7','Q',36,'Menghafaz surah Al-Fatihah','Memorises Surah Al-Fatihah','Baca satu ayat, anak ulang. Tambah satu ayat setiap minggu.','Recite one verse and let your child repeat. Add one verse a week.'],
+ ['q8','Q',42,'Menghafaz An-Nas, Al-Falaq dan Al-Ikhlas','Memorises An-Nas, Al-Falaq and Al-Ikhlas','Baca tiga Qul sebelum tidur sebagai rutin keluarga.','Recite the three Quls before bed as a family routine.'],
+ ['s1','ST',24,'Deria lima: lihat, dengar, sentuh, hidu, rasa','The five senses: see, hear, touch, smell, taste','Main "teka bau" dengan limau, kopi dan bawang di dapur.','Play "guess the smell" with lime, coffee and onion in the kitchen.'],
+ ['s2','ST',30,'Tumbuhan: menanam kacang hijau','Plants: growing green beans','Tanam kacang hijau atas kapas basah dan lihat setiap pagi.','Grow green beans on damp cotton and check every morning.'],
+ ['s3','ST',30,'Haiwan laut, tenggelam dan timbul','Sea animals; sink and float','Uji objek di dalam besen: mana tenggelam, mana timbul?','Test objects in a basin: which sink, which float?','laut'],
+ ['s4','ST',36,'Matahari, bulan dan bintang dengan piramid hologram','Sun, moon and stars with a hologram pyramid','Perhatikan bulan pada waktu malam dan lukis bentuknya.','Look at the moon at night and draw its shape.','holo'],
+ ['s5','ST',42,'Air kunyit ajaib: warna berubah (demonstrasi guru)','Magic turmeric water: colour change (teacher demo)','Tunjuk kunyit di dapur dan bincang warnanya. Demonstrasi dibuat oleh orang dewasa sahaja.','Show turmeric in the kitchen and talk about its colour. Demos are done by adults only.','asid'],
+ ['s6','ST',48,'Kapal terbang kertas: kenapa ia terbang?','Paper planes: why do they fly?','Lipat kapal terbang kertas dan uji siapa terbang paling jauh.','Fold paper planes and see whose flies furthest.','plane'],
+ ['s7','ST',48,'Mesin cetak 3D: dari lukisan kepada mainan','3D printer: from drawing to toy','Minta anak lukis mainan idaman dan ceritakan bentuknya.','Ask your child to draw a dream toy and describe its shape.','print'],
+ ['m1','M',24,'Padan dan isih mengikut warna dan saiz','Matching and sorting by colour and size','Asingkan stokin besar dan kecil semasa melipat kain.','Sort big and small socks while folding laundry.'],
+ ['m2','M',30,'Mengira 1 hingga 5','Counting 1 to 5','Kira anak tangga atau butang baju bersama.','Count stairs or shirt buttons together.'],
+ ['m3','M',30,'Bentuk asas: bulat, segi tiga, segi empat','Basic shapes: circle, triangle, square','Cari bentuk di rumah: jam, pinggan, tingkap.','Find shapes at home: clock, plate, window.'],
+ ['m4','M',42,'Mengenal angka dan mengira 1 hingga 10','Recognising numerals and counting 1 to 10','Main "kedai runcit" dan kira 10 biji buah.','Play "grocery shop" and count 10 pieces of fruit.'],
+ ['m5','M',42,'Corak berulang (AB, AAB)','Repeating patterns (AB, AAB)','Susun sudu dan garpu dalam corak berulang.','Lay out spoons and forks in a repeating pattern.'],
+ ['m6','M',48,'Banyak dan sedikit, panjang dan pendek','More and fewer, long and short','Bandingkan dua timbunan biskut: mana lebih banyak?','Compare two piles of biscuits: which has more?'],
+ ['m7','M',54,'Tambah mudah dengan objek hingga 10','Simple addition with objects up to 10','Tambah guli di dalam mangkuk dan kira jumlahnya.','Add marbles to a bowl and count the total.'],
+ ['h1','SH',24,'Memberi salam dan bersalam','Giving salam and shaking hands','Beri salam setiap kali masuk rumah dan tunggu anak menjawab.','Give salam each time you enter the house and wait for a reply.'],
+ ['h2','SH',24,'Berkata tolong, terima kasih dan maaf','Saying please, thank you and sorry','Jadi contoh dengan menggunakan perkataan ini kepada anak.','Model these words when speaking to your child.'],
+ ['h3','SH',30,'Adab makan: tangan kanan dan duduk','Table manners: right hand and sitting down','Makan bersama di meja tanpa skrin sekurang-kurangnya sekali sehari.','Eat together at the table without screens at least once a day.'],
+ ['h4','SH',30,'Menjaga kebersihan: basuh tangan dan gosok gigi','Hygiene: washing hands and brushing teeth','Nyanyi lagu 20 saat semasa basuh tangan.','Sing a 20-second song while washing hands.'],
+ ['h5','SH',30,'Menyusun selipar dan mengemas mainan','Arranging slippers and tidying toys','Beri satu kotak mainan dan kemas bersama sebelum tidur.','Give one toy box and tidy up together before bed.'],
+ ['h6','SH',36,'Beratur dan menunggu giliran','Queueing and waiting for a turn','Latih menunggu giliran semasa bermain bersama adik-beradik.','Practise taking turns when playing with siblings.'],
+ ['h7','SH',36,'Menghormati guru dan rakan, tidak menyakiti orang lain','Respecting teachers and friends; not hurting others','Puji setiap kali anak berlembut dengan adik atau rakan.','Praise your child whenever they are gentle with siblings or friends.'],
+ ['a1','AS',36,'Urutan wuduk','Wudhu sequence','Ambil wuduk bersama sebelum solat Maghrib dan biar anak meniru.','Do wudhu together before Maghrib and let your child copy.'],
+ ['a2','AS',36,'Takbiratul ihram dan qiam','Takbiratul ihram and standing (qiam)','Ajak anak berdiri di sebelah anda semasa solat.','Invite your child to stand beside you during solat.'],
+ ['a3','AS',42,'Rukuk dan iktidal','Bowing (rukuk) and rising (iktidal)','Latih pergerakan perlahan sambil menyebut nama setiap langkah.','Practise the movement slowly while naming each step.'],
+ ['a4','AS',42,'Sujud dan duduk antara dua sujud','Prostration and sitting between prostrations','Pastikan dahi dan hidung menyentuh sejadah.','Make sure forehead and nose touch the mat.'],
+ ['a5','AS',48,'Tahiyat dan salam','Final sitting and salam','Latih toleh ke kanan dan ke kiri semasa memberi salam.','Practise turning right then left when giving salam.'],
+ ['a6','AS',48,'Solat lengkap 2 rakaat dengan bimbingan','A full 2-rakaat solat with guidance','Solat Subuh berjemaah bersama anak pada hujung minggu.','Pray Subuh together in congregation at the weekend.']
+].map(t=>({k:t[0],sj:t[1],min:t[2],t:[t[3],t[4]],a:[t[5],t[6]],link:t[7]?ART[t[7]]:null}));
+
+const HIJ=[['ا','Alif'],['ب','Ba'],['ت','Ta'],['ث','Tsa'],['ج','Jim'],['ح','Ha'],['خ','Kho'],['د','Dal'],['ذ','Zal'],['ر','Ro'],['ز','Zai'],['س','Sin'],['ش','Syin'],['ص','Sod'],['ض','Dhod'],['ط','To'],['ظ','Zo'],['ع','\u2018Ain'],['غ','Ghain'],['ف','Fa'],['ق','Qof'],['ك','Kaf'],['ل','Lam'],['م','Mim'],['ن','Nun'],['و','Wau'],['ه','Ha'],['لا','Lam Alif'],['ء','Hamzah'],['ي','Ya']];
+
+const WUDUK=[
+ {e:'🤲',t:['Niat','Intention'],d:['Berniat dalam hati untuk mengangkat hadas kecil.','Intend in the heart to purify yourself.']},
+ {e:'🙌',t:['Basuh tapak tangan','Wash both hands'],d:['Basuh kedua-dua tapak tangan hingga celah jari.','Wash both hands, including between the fingers.']},
+ {e:'💧',t:['Berkumur','Rinse the mouth'],d:['Masukkan air ke mulut, kumur dan buang.','Take water into the mouth, rinse and spit.']},
+ {e:'👃',t:['Bersihkan hidung','Rinse the nose'],d:['Masukkan sedikit air ke hidung dan hembus keluar.','Sniff a little water and blow it out.']},
+ {e:'😊',t:['Basuh muka','Wash the face'],d:['Dari dahi hingga dagu, dari telinga ke telinga.','From forehead to chin, ear to ear.']},
+ {e:'💪',t:['Basuh tangan hingga siku','Wash arms to the elbows'],d:['Mula dengan tangan kanan, kemudian tangan kiri.','Start with the right arm, then the left.']},
+ {e:'💆',t:['Sapu kepala','Wipe the head'],d:['Sapu sebahagian kepala dengan tangan yang basah.','Wipe part of the head with wet hands.']},
+ {e:'👂',t:['Sapu telinga','Wipe the ears'],d:['Sapu bahagian dalam dan luar telinga.','Wipe the inside and back of the ears.']},
+ {e:'🦶',t:['Basuh kaki hingga buku lali','Wash feet to the ankles'],d:['Mula dengan kaki kanan, kemudian kaki kiri.','Start with the right foot, then the left.']},
+ {e:'🤍',t:['Tertib dan doa','In order, then du\u2019a'],d:['Ikut urutan ini dan baca doa selepas wuduk bersama ustazah.','Follow this order and recite the du\u2019a after wudhu with the teacher.']}
+];
+const SOLAT=[
+ {p:'stand',t:['Niat','Intention'],ar:'',r:'',d:['Berdiri tegak menghadap kiblat dan berniat dalam hati.','Stand straight facing the qibla and intend in the heart.']},
+ {p:'takbir',t:['Takbiratul ihram','Opening takbir'],ar:'اللهُ أَكْبَرُ',r:'Allāhu akbar',d:['Angkat kedua-dua tangan setentang telinga.','Raise both hands level with the ears.']},
+ {p:'qiam',t:['Qiam','Standing'],ar:'',r:'',d:['Letak tangan kanan di atas tangan kiri dan baca Al-Fatihah.','Place the right hand over the left and recite Al-Fatihah.']},
+ {p:'rukuk',t:['Rukuk','Bowing'],ar:'سُبْحَانَ رَبِّيَ الْعَظِيمِ',r:'Subḥāna rabbiyal-‘aẓīm (3×)',d:['Bongkok dengan belakang lurus, tangan di atas lutut.','Bow with a straight back, hands on the knees.']},
+ {p:'stand',t:['Iktidal','Rising'],ar:'سَمِعَ اللهُ لِمَنْ حَمِدَهُ',r:'Sami‘allāhu liman ḥamidah',d:['Bangun dan berdiri tegak semula.','Rise and stand straight again.']},
+ {p:'sujud',t:['Sujud','Prostration'],ar:'سُبْحَانَ رَبِّيَ الْأَعْلَى',r:'Subḥāna rabbiyal-a‘lā (3×)',d:['Dahi, hidung, tapak tangan, lutut dan jari kaki menyentuh sejadah.','Forehead, nose, palms, knees and toes touch the mat.']},
+ {p:'duduk',t:['Duduk antara dua sujud','Sitting between prostrations'],ar:'رَبِّ اغْفِرْ لِي',r:'Rabbighfir lī',d:['Duduk dengan tenang sebelum sujud kali kedua.','Sit calmly before the second prostration.']},
+ {p:'sujud',t:['Sujud kedua','Second prostration'],ar:'سُبْحَانَ رَبِّيَ الْأَعْلَى',r:'Subḥāna rabbiyal-a‘lā (3×)',d:['Sujud sekali lagi seperti tadi.','Prostrate once more as before.']},
+ {p:'tahiyat',t:['Tahiyat akhir','Final sitting'],ar:'',r:'',d:['Duduk, angkat jari telunjuk kanan, dan baca tahiyat bersama ustazah.','Sit, raise the right index finger, and recite the tahiyat with the teacher.']},
+ {p:'salam',t:['Salam','Salam'],ar:'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ',r:'Assalāmu‘alaikum wa raḥmatullāh',d:['Toleh ke kanan, kemudian ke kiri.','Turn the head to the right, then to the left.']}
+];
+function pose(p){
+  const s='stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  const head=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="var(--sun)"/>`;
+  let g='';
+  if(p==='stand')g=`${head(70,22)}<path ${s} d="M70 32V68M70 68L62 104M70 68L78 104M70 40L62 68M70 40L78 68"/>`;
+  if(p==='takbir')g=`${head(70,22)}<path ${s} d="M70 32V68M70 68L62 104M70 68L78 104M70 40L55 40L58 22M70 40L85 40L82 22"/>`;
+  if(p==='qiam')g=`${head(70,22)}<path ${s} d="M70 32V68M70 68L62 104M70 68L78 104M70 40L58 52L72 55M70 40L82 50L70 53"/>`;
+  if(p==='rukuk')g=`${head(108,62)}<path ${s} d="M60 66L56 104M60 66L64 104M60 66H98M94 66L64 86"/>`;
+  if(p==='sujud')g=`${head(100,97)}<path ${s} d="M58 80L46 104H28M58 80L90 98M86 92L96 104"/>`;
+  if(p==='duduk')g=`${head(66,40)}<path ${s} d="M64 50L62 88M62 88L84 100M62 88L44 104H82M64 60L82 90"/>`;
+  if(p==='tahiyat')g=`${head(66,40)}<path ${s} d="M64 50L62 88M62 88L84 100M62 88L44 104H82M64 60L82 90L90 82"/>`;
+  if(p==='salam')g=`${head(66,40)}<path ${s} d="M64 50L62 88M62 88L84 100M62 88L44 104H82M64 60L82 90"/><path d="M80 30q12 -4 18 6" stroke="var(--teal)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M95 30l4 7l-8 0z" fill="var(--teal)"/>`;
+  return `<svg viewBox="0 0 140 120" width="190" height="163" role="img" aria-hidden="true"><rect x="16" y="104" width="108" height="8" rx="3" fill="var(--teal2)"/>${g}</svg>`;
+}
+
+const VAX=[
+ ['v01',0,['Lahir','Birth'],['BCG','BCG']],['v02',0,['Lahir','Birth'],['Hepatitis B (dos 1)','Hepatitis B (dose 1)']],['v03',1,['1 bulan','1 month'],['Hepatitis B (dos 2)','Hepatitis B (dose 2)']],
+ ['v04',2,['2 bulan','2 months'],['Heksavalen DTaP-IPV-Hib-HepB (dos 1)','Hexavalent DTaP-IPV-Hib-HepB (dose 1)']],['v05',2,['2 bulan','2 months'],['Pneumokokal PCV (dos 1)','Pneumococcal PCV (dose 1)']],
+ ['v06',3,['3 bulan','3 months'],['Heksavalen (dos 2)','Hexavalent (dose 2)']],['v07',4,['4 bulan','4 months'],['Pneumokokal PCV (dos 2)','Pneumococcal PCV (dose 2)']],['v08',5,['5 bulan','5 months'],['Heksavalen (dos 3)','Hexavalent (dose 3)']],
+ ['v09',9,['9 bulan','9 months'],['MMR (dos 1)','MMR (dose 1)']],['v10',12,['12 bulan','12 months'],['MMR (dos 2)','MMR (dose 2)']],['v11',15,['15 bulan','15 months'],['Pneumokokal PCV (penggalak)','Pneumococcal PCV (booster)']],
+ ['v12',18,['18 bulan','18 months'],['DTaP-IPV-Hib (penggalak)','DTaP-IPV-Hib (booster)']]
+].map(v=>({k:v[0],m:v[1],age:v[2],n:v[3]}));
+
+const LOGT={
+ masuk:{e:'🏫',n:['Daftar masuk','Check-in']},keluar:{e:'👋',n:['Daftar keluar','Check-out']},
+ makan:{e:'🍚',n:['Makan','Meal']},susu:{e:'🍼',n:['Susu','Milk']},tidur:{e:'😴',n:['Tidur','Nap']},lampin:{e:'🧷',n:['Lampin','Diaper']},
+ suhu:{e:'🌡️',n:['Suhu','Temp']},ubat:{e:'💊',n:['Ubat','Medicine']},mood:{e:'🙂',n:['Mood','Mood']},insiden:{e:'⚠️',n:['Insiden','Incident']},
+ nota:{e:'📝',n:['Nota','Note']},rumah:{e:'🏠',n:['Nota dari rumah','Note from home']}
+};
+const QUICK=['makan','susu','tidur','lampin','suhu','ubat','mood','insiden','nota'];
+const OPTS={
+ makan:{habis:['Habis','Finished all'],separuh:['Separuh','Half'],sedikit:['Sedikit','A little'],tolak:['Tidak mahu makan','Refused']},
+ lampin:{basah:['Lampin basah','Wet diaper'],kotor:['Lampin kotor','Soiled diaper'],tandas:['Ke tandas sendiri','Used the toilet']},
+ mood:{gembira:['😊 Gembira','😊 Happy'],tenang:['😌 Tenang','😌 Calm'],biasa:['😐 Biasa','😐 Okay'],sedih:['😢 Sedih','😢 Sad'],mengantuk:['😴 Mengantuk','😴 Sleepy'],meragam:['😠 Meragam','😠 Fussy']},
+ tidurM:{kurang:['Kurang 8 jam','Under 8 hours'],cukup:['8–10 jam','8–10 hours'],lebih:['Lebih 10 jam','Over 10 hours'],terjaga:['Kerap terjaga','Woke often']},
+ sarapan:{sudah:['Sudah sarapan','Had breakfast'],sedikit:['Sarapan sedikit','Ate a little breakfast'],belum:['Belum sarapan','No breakfast yet']}
+};
+const opt=(g,v)=>{const o=OPTS[g];if(!o)return v||'';if(o[v])return tx(o[v]);const k=Object.keys(o).find(x=>o[x][0]===v||o[x][1]===v);return k?tx(o[k]):(v||'')};
+const optSel=(g,name,id,first)=>`<select id="${id}" name="${name}">${first?`<option value="">${first}</option>`:''}${Object.keys(OPTS[g]).map(k=>`<option value="${k}">${esc(tx(OPTS[g][k]))}</option>`).join('')}</select>`;
+const EMOJI=['🐣','🐻','🐰','🦊','🐼','🐨','🦁','🐯','🐸','🐳','🦄','🐝','🐧','🐢','🦒','🐬'];
+
+/* ===== helpers ===== */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const dayStr=(d=new Date())=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),x=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+x};
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return dayStr(d)};
+const loc=()=>S.lang==='en'?'en-GB':'ms-MY';
+const hm=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const dm=ms=>new Date(ms).toLocaleDateString(loc(),{day:'numeric',month:'short'});
+const ageM=dob=>{if(!dob)return 0;const b=new Date(dob+'T00:00:00'),n=new Date();if(isNaN(b))return 0;let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return Math.max(0,m)};
+const ageTxt=dob=>{const m=ageM(dob);if(m<24)return m+' '+L('bln','mo');const y=Math.floor(m/12),r=m%12;return y+' '+L('thn','yr')+(r?' '+r+' '+L('bln','mo'):'')};
+const bandOf=dob=>{const m=ageM(dob);return BANDS.find(b=>m<b.max)||BANDS[6]};
+const roomFor=dob=>{const m=ageM(dob);return m<12?'r0':m<36?'r1':'r2'};
+const kidRoom=k=>roomKey(k.room)||roomFor(k.dob);
+const code6=()=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
+const store={get(k,d){try{const v=localStorage.getItem('tt_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tt_'+k,JSON.stringify(v))}catch(e){}}};
+const short=n=>String(n||'').split(' ').slice(0,2).join(' ');
+
+/* ===== data layer ===== */
+const COLLS=['kids','staff','att','logs','ms','growth','vax','feed','msgs','ann','config','sb','qr'];
+const D={};COLLS.forEach(c=>D[c]=[]);
+const LKEY='tunas360_data_v1';
+function persist(){if(DB||MODE!=='local')return;try{localStorage.setItem(LKEY,JSON.stringify(D))}catch(e){toast(L('Storan telefon penuh. Data terbaru mungkin tidak disimpan.','Phone storage is full. The latest data may not be saved.'))}}
+let DB=null,MODE='loading',CAN_OWNER=true;
+const api={
+  async set(c,id,data){if(DB)return DB.collection(c).doc(id).set(data);const a=D[c],i=a.findIndex(x=>x.id===id);const row={...data,id};if(i>=0)a[i]=row;else a.push(row);persist();schedule()},
+  async add(c,data){return api.set(c,uid(),data)},
+  async patch(c,id,data){if(DB)return DB.collection(c).doc(id).update(data);const r=D[c].find(x=>x.id===id);if(r)Object.assign(r,data);persist();schedule()},
+  async del(c,id){if(DB)return DB.collection(c).doc(id).delete();D[c]=D[c].filter(x=>x.id!==id);persist();schedule()}
+};
+let busy=false;
+async function safe(p,ok){
+  try{await p;if(ok)toast(ok);return true}
+  catch(e){toast(e&&e.code==='invalid_argument'?L('Akaun ini tiada kebenaran menulis data.','This account has no permission to save data.'):L('Gagal simpan. Semak sambungan dan cuba lagi.','Could not save. Check your connection and try again.'));render();return false}
+}
+function subscribe(){
+  const q={att:c=>c.where('day','>=',daysAgo(7)),logs:c=>c.where('day','>=',daysAgo(30))};
+  let left=COLLS.length;const done=()=>{if(--left===0&&MODE==='loading'){clearTimeout(timer);MODE='live'}};
+  const timer=setTimeout(()=>{if(MODE==='loading'){MODE='live';render()}},10000);
+  COLLS.forEach(c=>{
+    const ref=q[c]?q[c](DB.collection(c)):DB.collection(c);let seen=false;
+    ref.onSnapshot(s=>{D[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(!seen){seen=true;done()}schedule()},
+      ()=>{if(!seen){seen=true;done()}schedule()});
+  });
+}
+
+/* ===== mock data: Little Kids Iman ===== */
+function demoData(){
+  let sd=20261127;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const pick=a=>a[Math.floor(rnd()*a.length)];
+  const out={},now=Date.now(),t=dayStr(),h=x=>now-x*60000;
+  const dobM=(m,d)=>{const x=new Date();x.setMonth(x.getMonth()-m);x.setDate(x.getDate()-d);return dayStr(x)};
+  const FAM=[
+    ['F01','Encik Ahmad Faiz bin Rahim','012-4501122',[['Muhammad Iman Zafran','L',56,'🦁'],['Nur Aira Sofea','P',31,'🐰'],['Muhammad Ilham Rayyan','L',5,'🐣']]],
+    ['F02','Puan Siti Khadijah binti Omar','013-5523310',[['Ahmad Danish Haikal','L',47,'🐯'],['Nur Damia Qaisara','P',16,'🐨']]],
+    ['F03','Encik Hafiz Rahman bin Yusof','017-4429087',[['Nur Hana Insyirah','P',59,'🦄'],['Muhammad Harith Aidan','L',26,'🐻']]],
+    ['F04','Puan Farah Wahida binti Ismail','019-4407781',[['Aisyah Humaira','P',38,'🐼'],['Umar Al-Fateh','L',8,'🐧']]],
+    ['F05','Encik Syahmi bin Kamal','011-23345678',[['Nur Alya Batrisyia','P',50,'🦒']]],
+    ['F06','Puan Liyana binti Hashim','012-5560923',[['Adam Mikail','L',44,'🐸']]],
+    ['F07','Encik Khairul Anuar bin Salleh','016-4412205',[['Muhammad Yusuf Firdaus','L',41,'🐳']]],
+    ['F08','Puan Najwa binti Mansor','013-4198832',[['Nur Safiya Zahra','P',35,'🐝']]],
+    ['F09','Encik Azlan bin Mokhtar','017-5509911',[['Rayyan Hakimi','L',29,'🦊']]],
+    ['F10','Puan Amirah binti Zainal','019-5126604',[['Nur Medina Aleesya','P',22,'🐢']]],
+    ['F11','Encik Zulkifli bin Ahmad','012-4730016',[['Ali Imran','L',19,'🐬']]],
+    ['F12','Puan Syafiqah binti Halim','011-14408820',[['Hawa Nur Raihana','P',13,'🐰']]],
+    ['F13','Encik Fadhil bin Rosli','016-5578843',[['Zayd Akmal','L',10,'🐻']]],
+    ['F14','Puan Izzati binti Mahmud','013-4467712',[['Maryam Sufiya','P',3,'🐣']]],
+    ['F15','Encik Rizal bin Ibrahim','017-4089925',[['Iskandar Zulqarnain','L',53,'🐯']]]
+  ];
+  const special={'Adam Mikail':{allergy:'Kacang tanah'},'Nur Damia Qaisara':{allergy:'Susu lembu (laktosa)'},'Rayyan Hakimi':{allergy:'Telur'},'Iskandar Zulqarnain':{med:'Asma ringan, inhaler dalam beg'},'Hawa Nur Raihana':{med:'Ekzema, sapu krim selepas mandi'}};
+  out.kids=[];let n=0;
+  FAM.forEach(([fid,par,ph,kids])=>kids.forEach(([nm,g,m,e])=>{n++;const id='k'+String(n).padStart(2,'0');const dob=dobM(m,Math.floor(rnd()*20));
+    out.kids.push({id,name:nm,dob,gender:g,emoji:e,allergy:'',med:'',...(special[nm]||{}),parent:par,phone:ph,family:fid,code:'IMAN'+String(n).padStart(2,'0'),room:roomFor(dob),created:now})}));
+  out.staff=[
+    {id:'s1',name:'Ustazah Nur Aina',pin:'1111',room:'r2'},{id:'s2',name:'Cikgu Siti Mariam',pin:'2222',room:'r2'},
+    {id:'s3',name:'Cikgu Farhana',pin:'3333',room:'r1'},{id:'s4',name:'Cikgu Nabilah',pin:'4444',room:'r1'},{id:'s5',name:'Cikgu Rosmah',pin:'5555',room:'r0'}];
+  out.config=[{id:'main',name:'Taska Little Kids Iman',mock:true}];
+  const teacherOf=k=>{const r=kidRoom(k);return r==='r0'?'Cikgu Rosmah':r==='r1'?pick(['Cikgu Farhana','Cikgu Nabilah']):pick(['Ustazah Nur Aina','Cikgu Siti Mariam'])};
+  const absent=['k05','k13','k18','k20'];
+  out.att=[];out.logs=[];
+  out.kids.forEach((k,i)=>{
+    if(absent.includes(k.id))return;
+    const by=teacherOf(k),tin=200-i*2;
+    out.att.push({id:t+'_'+k.id,kid:k.id,day:t,in:h(tin),by});
+    const m=ageM(k.dob),L1=[];
+    if(m<12){L1.push({type:'susu',val:String(90+Math.round(rnd()*6)*10),note:''},{type:'tidur',val:String(30+Math.round(rnd()*6)*10),note:''},{type:'lampin',val:pick(['basah','kotor']),note:''})}
+    else if(m<36){L1.push({type:'makan',val:pick(['habis','habis','separuh']),note:pick(['Bubur nasi ayam sayur','Nasi lembut dan ikan kukus','Mi sup sayur'])},{type:'tidur',val:String(60+Math.round(rnd()*4)*10),note:''},{type:'lampin',val:pick(['basah','tandas']),note:''},{type:'mood',val:pick(['gembira','tenang','biasa']),note:''})}
+    else{L1.push({type:'makan',val:pick(['habis','separuh']),note:pick(['Nasi goreng kampung','Roti sandwic telur','Nasi ayam'])},{type:'mood',val:pick(['gembira','gembira','tenang']),note:pick(['Aktif semasa amali solat','Seronok kelas sains','Membantu rakan mengemas'])})}
+    L1.forEach((l,j)=>out.logs.push({...l,kid:k.id,at:h(tin-30-j*35),day:t,by}));
+  });
+  const ex=(kid,o)=>out.logs.push({kid,day:t,...o});
+  ex('k09',{type:'suhu',val:'37.9',note:'Diberi air dan rehat, dipantau setiap 30 minit',at:h(40),by:'Cikgu Rosmah'});
+  ex('k14',{type:'insiden',val:'Terjatuh kecil di taman permainan',note:'Lutut kanan calar sedikit. Dibersihkan dan ditampal plaster.',at:h(55),by:'Cikgu Farhana'});
+  ex('k17',{type:'ubat',val:'Krim ekzema, sapuan nipis',note:'Mengikut nota ibu',at:h(70),by:'Cikgu Nabilah'});
+  ex('k01',{type:'nota',val:'Iman berjaya membaca Iqra\u2019 2 muka surat 14 dengan lancar hari ini.',note:'',at:h(65),by:'Ustazah Nur Aina'});
+  ex('k10',{type:'rumah',val:'',ht:'cukup',hs:'sudah',hu:'',note:'Batuk sedikit pagi tadi, tiada demam.',at:h(210),by:'Encik Syahmi bin Kamal'});
+  ex('k17',{type:'rumah',val:'',ht:'terjaga',hs:'sedikit',hu:'Krim ekzema, sapu sekali selepas tidur tengah hari',note:'',at:h(205),by:'Puan Syafiqah binti Halim'});
+  ex('k03',{type:'rumah',val:'',ht:'cukup',hs:'',hu:'',note:'Susu perahan 3 botol dalam beg sejuk.',at:h(215),by:'Encik Ahmad Faiz bin Rahim'});
+  out.logs=out.logs.map(l=>({...l,id:uid()}));
+  out.ms=[];out.sb=[];out.qr=[];out.growth=[];out.vax=[];
+  out.kids.forEach(k=>{
+    const m=ageM(k.dob),bi=BANDS.findIndex(b=>m<b.max),mm={};
+    MS.forEach(x=>{const xb=BANDS.findIndex(b=>b.k===x.b);if(xb<bi)mm[x.k]={s:'ya',at:h(60*24*60),by:'Guru'};else if(xb===bi){const r=rnd();if(r<.45)mm[x.k]={s:'ya',at:h(60*24*Math.ceil(rnd()*20)),by:teacherOf(k)};else if(r<.75)mm[x.k]={s:'sedang',at:h(60*24*Math.ceil(rnd()*10)),by:teacherOf(k)}}});
+    out.ms.push({id:k.id,kid:k.id,m:mm});
+    if(m>=24){const sm={};TOP.forEach(tp=>{if(tp.min>m)return;const gap=m-tp.min,r=rnd();const pYa=Math.min(.85,.25+gap/30);if(r<pYa)sm[tp.k]={s:'ya',at:h(60*24*Math.ceil(rnd()*30)),by:teacherOf(k)};else if(r<pYa+.3)sm[tp.k]={s:'sedang',at:h(60*24*Math.ceil(rnd()*10)),by:teacherOf(k)}});out.sb.push({id:k.id,kid:k.id,m:sm})}
+    if(m>=36){const book=m>=54?3:m>=46?2:1;out.qr.push({id:k.id,kid:k.id,book,page:1+Math.floor(rnd()*28),at:h(60*24*Math.ceil(rnd()*6)),by:'Ustazah Nur Aina'})}
+    const wt=mo=>mo<=12?3.3+mo*.52:9.6+(mo-12)*.18,ht=mo=>mo<=12?50+mo*2.1:75.2+(mo-12)*.85;
+    [[Math.max(0,m-2),60],[m,4]].forEach(([mo,dago])=>{const f=1+(rnd()-.5)*.12;out.growth.push({id:uid(),kid:k.id,at:h(60*24*dago),w:+(wt(mo)*f).toFixed(1),h:+(ht(mo)*(1+(rnd()-.5)*.04)).toFixed(1),hc:mo<24?+(35+mo*.55).toFixed(1):null,by:teacherOf(k)})});
+    const vd={};VAX.forEach(v=>{if(m>=v.m&&!(k.id==='k07'&&v.k==='v12'))vd[v.k]=dobM(Math.max(0,m-v.m),0)});out.vax.push({id:k.id,kid:k.id,d:vd});
+  });
+  out.feed=[
+    {room:'r2',lib:'',title:'Amali solat: rukuk dan sujud',body:'Anak-anak Prasekolah berlatih rukuk dan sujud di atas sejadah. Ramai yang sudah ingat bacaan rukuk.',d:'R',at:h(90),by:'Ustazah Nur Aina'},
+    {room:'r2',lib:'',title:'Sains: piramid hologram sistem suria',body:'Kami menonton matahari, bulan dan bintang "terapung" dalam piramid hologram dari telefon.',d:'K',at:h(60*24+120),by:'Cikgu Siti Mariam'},
+    {room:'r2',lib:'',title:'Iqra\u2019 pagi',body:'Bacaan Iqra\u2019 individu 10 minit setiap anak. Rekod muka surat dikemas kini dalam app.',d:'B',at:h(150),by:'Ustazah Nur Aina'},
+    {room:'r1',lib:'L09',title:'Lompat katak garisan',body:'Anak Todler berjaya lompat 5 garisan dengan dua kaki.',d:'F',at:h(100),by:'Cikgu Farhana'},
+    {room:'r1',lib:'',title:'Matematik: kira buah-buahan',body:'Kami mengira pisang dan epal hingga 5 di sudut kedai runcit.',d:'K',at:h(60*24+80),by:'Cikgu Nabilah'},
+    {room:'r0',lib:'L01',title:'Cermin meniarap',body:'Bayi seronok melihat wajah sendiri semasa tummy time.',d:'F',at:h(130),by:'Cikgu Rosmah'},
+    {room:'all',lib:'L14',title:'Pokok terima kasih',body:'Setiap anak menampal satu daun syukur pada pokok di dinding taska.',d:'R',at:h(60*24*2),by:'Cikgu Siti Mariam'}
+  ].map(f=>({...f,id:uid()}));
+  out.msgs=[
+    {kid:'k09',from:'guru',name:'Cikgu Rosmah',text:'Umar suhu 37.9°C tadi. Kami beri air dan pantau. Puan boleh ambil awal jika perlu.',at:h(38)},
+    {kid:'k09',from:'ibubapa',name:'Puan Farah Wahida binti Ismail',text:'Terima kasih cikgu. Saya datang jam 3 petang.',at:h(30)},
+    {kid:'k01',from:'ibubapa',name:'Encik Ahmad Faiz bin Rahim',text:'Ustazah, Iman sudah habis Iqra\u2019 1 di rumah. Boleh semak?',at:h(60*24+300)},
+    {kid:'k01',from:'guru',name:'Ustazah Nur Aina',text:'Alhamdulillah, sudah disemak. Iman naik ke Iqra\u2019 2.',at:h(60*24+240)},
+    {kid:'k14',from:'guru',name:'Cikgu Farhana',text:'Rayyan terjatuh kecil di taman. Lutut calar sedikit dan sudah dirawat.',at:h(52)}
+  ].map(m=>({...m,id:uid()}));
+  out.ann=[
+    {id:uid(),title:'Hari Sukan Mini Little Kids Iman',body:'Sabtu ini jam 8.30 pagi di padang taska. Anak-anak pakai baju sukan berwarna cerah dan bawa botol air.',at:h(600)},
+    {id:uid(),title:'Majlis Khatam Iqra\u2019 & Amali Solat',body:'Persembahan amali solat dan bacaan surah lazim oleh anak Prasekolah pada Jumaat depan, jam 10 pagi.',at:h(60*24+60)}];
+  return out;
+}
+
+/* ===== state ===== */
+Object.assign(S,{role:store.get('role',null),staff:store.get('staff',null),codes:store.get('codes',[]),tab:null,room:null,kid:null,band:null,lib:'all',sheet:null,confirm:null,loginRole:null,err:'',sub:'silibus',subj:'Q',track:'solat',step:0,hij:false,tour:null});
+S.lang=store.get('lang','ms');
+let pend=false,raf=0,deferredInstall=null;
+function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&!a.dataset.free&&a.closest('#app,#layer')){pend=true;return}render()})}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!pend)return;const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){pend=false;render()}},80));
+let toastT;function toast(m){clearTimeout(toastT);let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;toastT=setTimeout(()=>t.remove(),2600)}
+
+const kidById=id=>D.kids.find(k=>k.id===id);
+const cfg=()=>D.config.find(c=>c.id==='main')||{};
+const today=()=>dayStr();
+const attOf=(kid,day=today())=>D.att.find(a=>a.kid===kid&&a.day===day);
+const logsOf=(kid,day)=>D.logs.filter(l=>l.kid===kid&&(!day||l.day===day)).sort((a,b)=>a.at-b.at);
+const mapDoc=(c,kid)=>D[c].find(r=>r.id===kid&&r.m);
+function msOf(kid){const o={};D.ms.filter(r=>r.kid===kid&&r.key).forEach(r=>o[r.key]={s:r.s,at:r.at,by:r.by});const d=mapDoc('ms',kid);if(d)Object.assign(o,d.m);return o}
+const sbOf=kid=>{const d=mapDoc('sb',kid);return d?d.m:{}};
+function vaxOf(kid){const o={};D.vax.filter(r=>r.kid===kid&&r.key).forEach(r=>o[r.key]=r.date||true);const d=D.vax.find(r=>r.id===kid&&r.d);if(d)Object.assign(o,d.d);return o}
+const qrOf=kid=>D.qr.find(r=>r.id===kid);
+const meStaff=()=>D.staff.find(s=>s.id===S.staff);
+const myName=()=>S.role==='guru'?((meStaff()||{}).name||'Guru'):S.role==='owner'?L('Pengusaha','Operator'):L('Ibu bapa','Parent');
+const myKids=()=>S.role==='parent'?S.codes.map(c=>D.kids.find(k=>(k.code||'').toUpperCase()===c)).filter(Boolean):D.kids.slice().sort((a,b)=>a.name.localeCompare(b.name));
+function homeText(l){const p=[];if(l.ht)p.push(L('Tidur malam: ','Night sleep: ')+opt('tidurM',l.ht));if(l.hs)p.push(opt('sarapan',l.hs));if(l.hu)p.push(L('Ubat dibawa (izin diberi): ','Medicine sent (consent given): ')+l.hu);return esc(p.join(' · ')||l.val||tx(LOGT.rumah.n))}
+function logText(l){
+  const v=esc(l.val);
+  switch(l.type){
+    case 'makan':return tx(LOGT.makan.n)+': '+esc(opt('makan',l.val));
+    case 'susu':return tx(LOGT.susu.n)+' '+v+' ml';
+    case 'tidur':return tx(LOGT.tidur.n)+' '+v+' '+L('minit','min');
+    case 'lampin':return esc(opt('lampin',l.val));
+    case 'suhu':return tx(LOGT.suhu.n)+' '+v+'°C';
+    case 'ubat':return tx(LOGT.ubat.n)+': '+v;
+    case 'mood':return esc(opt('mood',l.val));
+    case 'rumah':return homeText(l);
+    default:return v||tx((LOGT[l.type]||LOGT.nota).n);
+  }
+}
+const isFlag=l=>l.type==='insiden'||(l.type==='suhu'&&parseFloat(l.val)>=37.5);
+const LE=t=>(LOGT[t]||LOGT.nota).e;
+function subjProg(kid,sj){const m=ageM(kid.dob),st=sbOf(kid.id),T=TOP.filter(t=>t.sj===sj&&t.min<=m);const y=T.filter(t=>st[t.k]&&st[t.k].s==='ya').length,s=T.filter(t=>st[t.k]&&st[t.k].s==='sedang').length;return{y,s,n:T.length,p:T.length?Math.round((y+s*.5)/T.length*100):0}}
+
+/* ===== app mark ===== */
+const MARK=(s=40)=>`<svg class="mark" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0E6E6B"/><path d="M9 38h30" stroke="#BFE6E2" stroke-width="2.6" stroke-linecap="round"/><path d="M24 38V22" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M24 30c-6 0-9.5-3.5-10-9 5.5 0 9.5 3 10 9z" fill="#8FD48A"/><path d="M24 26c5.5 0 9-3.2 9.5-8.5-5.2 0-9 2.9-9.5 8.5z" fill="#BFE6E2"/><circle cx="24" cy="13" r="5" fill="#F4B43C"/></svg>`;
+
+/* ===== visual pieces ===== */
+function ring(kid,size=110){
+  const b=bandOf(kid.dob),st=msOf(kid.id),keys=Object.keys(DOM);
+  const r=size/2-9,c=size/2,C=2*Math.PI*r,seg=C/6,gap=4;let s='';
+  keys.forEach((d,i)=>{
+    const items=MS.filter(m=>m.b===b.k&&m.d===d);
+    const done=items.filter(m=>st[m.k]&&st[m.k].s==='ya').length,part=items.filter(m=>st[m.k]&&st[m.k].s==='sedang').length;
+    const frac=items.length?(done+part*.5)/items.length:0,off=-(i*seg);
+    s+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--line)" stroke-width="12" stroke-dasharray="${seg-gap} ${C-seg+gap}" stroke-dashoffset="${off}" transform="rotate(-90 ${c} ${c})"/>`;
+    if(frac>0)s+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${DOM[d].c}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Math.max(1,(seg-gap)*frac)} ${C}" stroke-dashoffset="${off}" transform="rotate(-90 ${c} ${c})"/>`;
+  });
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(L('Cincin perkembangan','Development ring'))}">${s}<text x="${c}" y="${c+size*.11}" text-anchor="middle" font-size="${size*.32}">${esc(kid.emoji||'🐣')}</text></svg>`;
+}
+function legend(kid){
+  const b=bandOf(kid.dob),st=msOf(kid.id);
+  return '<div class="legend">'+Object.keys(DOM).map(d=>{const it=MS.filter(m=>m.b===b.k&&m.d===d);const y=it.filter(m=>st[m.k]&&st[m.k].s==='ya').length;return `<div><i style="background:${DOM[d].c}"></i><span>${tx(DOM[d].n)}</span><b>${y}/${it.length}</b></div>`}).join('')+'</div>';
+}
+function kidHead(kid){
+  const a=attOf(kid.id);
+  const st=a?(a.out?`<span class="tag">${L('Keluar','Out')} ${hm(a.out)}</span>`:`<span class="tag sun">${L('Di taska sejak','At taska since')} ${hm(a.in)}</span>`):`<span class="tag off">${L('Belum daftar masuk','Not checked in')}</span>`;
+  return `<div class="row"><div class="av big">${esc(kid.emoji||'🐣')}</div><div class="grow"><h2 style="font-size:21px;word-break:normal;overflow-wrap:normal">${esc(kid.name)}</h2><div class="muted nm">${ageTxt(kid.dob)} · ${esc(roomName(kidRoom(kid)))}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">${st}${kid.allergy?`<span class="tag warn">${L('Alahan','Allergy')}: ${esc(kid.allergy)}</span>`:''}</div></div></div>`;
+}
+function timeline(kid,day=today()){
+  const items=logsOf(kid.id,day).map(l=>({...l}));const a=attOf(kid.id,day);
+  if(a){items.push({type:'masuk',at:a.in,by:a.by});if(a.out)items.push({type:'keluar',at:a.out,pickup:a.pickup,by:a.outBy||''})}
+  items.sort((x,y)=>x.at-y.at);
+  if(!items.length)return `<div class="empty"><b>🌤️</b>${L('Belum ada catatan untuk hari ini.','No entries yet today.')}</div>`;
+  return '<ul class="tl">'+items.map(l=>{
+    const main=l.type==='masuk'?tx(LOGT.masuk.n):l.type==='keluar'?tx(LOGT.keluar.n)+' · '+L('diambil oleh ','picked up by ')+esc(l.pickup||'-'):logText(l);
+    return `<li class="${isFlag(l)?'flag':''}"><span class="t">${hm(l.at)}</span><span class="e">${LE(l.type)}</span><span class="x"><b>${main}</b>${l.note?`<div>${esc(l.note)}</div>`:''}${l.by?`<div>${esc(l.by)}</div>`:''}</span></li>`}).join('')+'</ul>';
+}
+function daySummary(kid){
+  const Lg=logsOf(kid.id,today());
+  const susu=Lg.filter(l=>l.type==='susu').reduce((s,l)=>s+(+l.val||0),0);
+  const tidur=Lg.filter(l=>l.type==='tidur').reduce((s,l)=>s+(+l.val||0),0);
+  const makan=Lg.filter(l=>l.type==='makan').length,lampin=Lg.filter(l=>l.type==='lampin').length;
+  const last=Lg.filter(l=>l.type==='mood').pop();
+  return `<div class="stats"><div class="stat"><b>${makan}</b><span>${L('kali makan','meals')}</span></div><div class="stat"><b>${susu}</b><span>${L('ml susu','ml milk')}</span></div><div class="stat"><b>${tidur}</b><span>${L('minit tidur','min of naps')}</span></div><div class="stat"><b>${last?esc(opt('mood',last.val).split(' ')[0]):lampin}</b><span>${last?L('mood terkini','latest mood'):L('tukar lampin','diaper changes')}</span></div></div>`;
+}
+function kidPicker(list){
+  if(!list.length)return '';
+  if(!S.kid||!list.find(k=>k.id===S.kid))S.kid=list[0].id;
+  if(list.length===1)return '';
+  return '<div class="chips" style="margin-bottom:10px">'+list.map(k=>`<button class="chip ${k.id===S.kid?'on':''}" data-a="pick" data-id="${k.id}">${esc(k.emoji||'')} ${esc(short(k.name))}</button>`).join('')+'</div>';
+}
+const triBtns=(act,k,s)=>`<div class="tri"><button class="${s==='belum'?'on b':''}" data-a="${act}" data-k="${k}" data-s="belum">${L('Belum','Not yet')}</button><button class="${s==='sedang'?'on s':''}" data-a="${act}" data-k="${k}" data-s="sedang">${L('Sedang berkembang','Emerging')}</button><button class="${s==='ya'?'on y':''}" data-a="${act}" data-k="${k}" data-s="ya">${L('Sudah boleh','Achieved')}</button></div>`;
+const statTag=s=>s==='ya'?`<span class="tag ok">✓ ${L('Sudah boleh','Achieved')}</span>`:s==='sedang'?`<span class="tag sun">${L('Sedang berkembang','Emerging')}</span>`:`<span class="tag off">${L('Belum diperhati','Not observed yet')}</span>`;
+function devView(kid,edit){
+  const cur=bandOf(kid.dob),bk=S.band||cur.k,st=msOf(kid.id);
+  let h=`<div class="card"><div class="ringwrap">${ring(kid)}${legend(kid)}</div><p class="muted" style="margin-top:8px">${L(`Cincin menunjukkan pencapaian bagi peringkat umur semasa (${tx(cur.n)}). Kemahiran yang sedang berkembang dikira separuh.`,`The ring shows progress for the current age stage (${tx(cur.n)}). Skills that are emerging count as half.`)}</p></div>`;
+  h+='<div class="chips">'+BANDS.map(b=>`<button class="chip ${b.k===bk?'on':''}" data-a="band" data-k="${b.k}">${tx(b.n)}${b.k===cur.k?' •':''}</button>`).join('')+'</div>';
+  h+='<div class="card">'+MS.filter(m=>m.b===bk).map(m=>{
+    const r=st[m.k],s=r?r.s:'belum';
+    const ctrl=edit?triBtns('ms',m.k,s):`<div style="margin-top:6px">${statTag(s)}</div>`;
+    const tip=(!edit&&s!=='ya')?`<p><b>${L('Cuba di rumah:','Try at home:')}</b> ${esc(tx(m.h))}</p>`:'';
+    return `<div class="ms"><span class="dot" style="background:${DOM[m.d].c}"></span><div class="grow"><div class="muted" style="font-size:11.5px">${tx(DOM[m.d].n)}</div><div class="t">${esc(tx(m.t))}</div>${ctrl}${r&&s!=='belum'&&r.at?`<p>${L('Dikemas kini','Updated')} ${dm(r.at)} · ${esc(r.by||'')}</p>`:''}${tip}</div></div>`;
+  }).join('')+'</div>';
+  return h;
+}
+function growthChart(rows){
+  if(rows.length<2)return `<p class="muted">${L('Carta muncul selepas dua rekod atau lebih.','The chart appears after two or more records.')}</p>`;
+  const W=320,H=150,P=28,xs=rows.map(r=>r.at),x0=Math.min(...xs),x1=Math.max(...xs);
+  const line=(k,col)=>{const R=rows.filter(r=>+r[k]>0);if(R.length<2)return '';const vs=R.map(r=>+r[k]),lo=Math.min(...vs)*.95,hi=Math.max(...vs)*1.03;
+    const pts=R.map(r=>[P+(r.at-x0)/((x1-x0)||1)*(W-P-10),H-20-((+r[k]-lo)/((hi-lo)||1))*(H-40)]);
+    return `<polyline fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="${col}"/>`).join('')};
+  return `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:520px" role="img" aria-label="${L('Carta berat dan tinggi','Weight and height chart')}"><line x1="${P}" y1="${H-20}" x2="${W-6}" y2="${H-20}" stroke="var(--line)"/>${line('w','var(--teal)')}${line('h','var(--sun)')}<text x="${P}" y="${H-4}" font-size="10" fill="var(--mute)">${dm(x0)}</text><text x="${W-10}" y="${H-4}" font-size="10" fill="var(--mute)" text-anchor="end">${dm(x1)}</text></svg></div><div class="muted"><span style="color:var(--teal)">●</span> ${L('Berat (kg)','Weight (kg)')} &nbsp; <span style="color:var(--sun)">●</span> ${L('Tinggi (cm)','Height (cm)')}</div>`;
+}
+function healthView(kid,role){
+  const G=D.growth.filter(g=>g.kid===kid.id).sort((a,b)=>a.at-b.at),last=G[G.length-1];
+  const vx=vaxOf(kid.id);
+  const recent=D.logs.filter(l=>l.kid===kid.id&&['suhu','ubat','insiden','rumah'].includes(l.type)).sort((a,b)=>b.at-a.at).slice(0,12);
+  let h=`<div class="card"><h3>${L('Maklumat kesihatan','Health information')}</h3><p><b>${L('Alahan:','Allergies:')}</b> ${esc(kid.allergy||L('Tiada direkodkan','None recorded'))}</p><p><b>${L('Keadaan perubatan:','Medical conditions:')}</b> ${esc(kid.med||L('Tiada direkodkan','None recorded'))}</p><p><b>${L('Hubungan kecemasan:','Emergency contact:')}</b> ${esc(kid.parent||'-')} (${esc(kid.phone||'-')})</p></div>`;
+  h+=`<div class="sec">${L('Tumbesaran','Growth')}<small>${last?L('Terkini ','Latest ')+dm(last.at):''}</small></div><div class="card" data-g="growth">${last?`<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>${esc(last.w||'-')}</b><span>kg</span></div><div class="stat"><b>${esc(last.h||'-')}</b><span>${L('cm tinggi','cm height')}</span></div><div class="stat"><b>${esc(last.hc||'-')}</b><span>${L('cm lilitan kepala','cm head')}</span></div></div>`:`<p class="muted">${L('Belum ada ukuran.','No measurements yet.')}</p>`}<div style="margin-top:10px">${growthChart(G)}</div>${role!=='parent'?`<button class="btn alt wide" style="margin-top:10px" data-a="sheet" data-t="growth" data-id="${kid.id}">+ ${L('Rekod ukuran baharu','Add a measurement')}</button>`:''}<p class="muted" style="margin-top:8px">${L('Bandingkan dengan carta pertumbuhan dalam Buku Rekod Kesihatan Kanak-kanak semasa lawatan ke klinik.','Compare with the growth chart in the Child Health Record Book at clinic visits.')}</p></div>`;
+  h+=`<div class="sec">${L('Imunisasi','Immunisation')}<small>${VAX.filter(v=>vx[v.k]).length}/${VAX.length}</small></div><div class="card">`+VAX.map(v=>`<label class="vx"><input type="checkbox" data-a="vax" data-k="${v.k}" data-kid="${kid.id}" ${vx[v.k]?'checked':''}><span class="age">${tx(v.age)}</span><span class="grow">${tx(v.n)}</span></label>`).join('')+`<p class="muted" style="margin-top:8px">${L('Senarai ini mengikut jadual imunisasi kebangsaan yang lazim. Sentiasa semak tarikh sebenar dalam Buku Rekod Kesihatan anak kerana jadual boleh berbeza mengikut negeri dan nasihat klinik.','This list follows the usual national immunisation schedule. Always check actual dates in the Child Health Record Book, as schedules can differ by state and clinic advice.')}</p></div>`;
+  h+=`<div class="sec">${L('Suhu, ubat & insiden','Temperature, medicine & incidents')}</div><div class="card">${recent.length?'<ul class="tl">'+recent.map(l=>`<li class="${isFlag(l)?'flag':''}"><span class="t">${dm(l.at)}<br>${hm(l.at)}</span><span class="e">${LE(l.type)}</span><span class="x"><b>${logText(l)}</b>${l.note?`<div>${esc(l.note)}</div>`:''}<div>${esc(l.by||'')}</div></span></li>`).join('')+'</ul>':`<div class="empty">${L('Tiada rekod dalam 30 hari lepas.','No records in the last 30 days.')}</div>`}</div>`;
+  return h;
+}
+const feedRoom=f=>roomKey(f.room)||'all';
+function feedView(kid,role){
+  const F=D.feed.filter(f=>!kid||['all',kidRoom(kid)].includes(feedRoom(f))).sort((a,b)=>b.at-a.at);
+  if(!F.length)return `<div class="card empty"><b>🎨</b>${L('Belum ada aktiviti dikongsi.','No activities shared yet.')}</div>`;
+  return F.map(f=>{const Lb=LIB.find(x=>x.id===f.lib);const d=DOM[f.d];
+    const canDel=role==='owner'||(role==='guru'&&f.by===myName());
+    return `<article class="card post"><div class="row" style="flex-wrap:wrap;gap:6px"><span class="tag" style="background:${d?d.c:'var(--teal)'};color:#fff">${d?tx(d.n):L('Aktiviti','Activity')}</span>${role!=='parent'?`<span class="tag">${esc(roomName(feedRoom(f)))}</span>`:''}</div><h3 style="margin-top:6px">${esc(f.title)}</h3><div class="meta">${dm(f.at)}, ${hm(f.at)} · ${esc(f.by)}</div>${f.body?`<p>${esc(f.body)}</p>`:''}${Lb?`<p class="muted"><b>${L('Objektif:','Objective:')}</b> ${esc(tx(Lb.o))}</p>`:''}${canDel?`<button class="btn sm warn" data-a="ask" data-do="delfeed" data-id="${f.id}">${L('Padam','Delete')}</button>`:''}</article>`}).join('');
+}
+function annView(){
+  const A=D.ann.slice().sort((a,b)=>b.at-a.at).slice(0,3);
+  return A.map(a=>`<div class="card flat"><div class="row"><span style="font-size:22px">📣</span><div class="grow"><b>${esc(a.title)}</b><div class="muted">${dm(a.at)}</div></div>${S.role==='owner'?`<button class="btn sm warn" data-a="ask" data-do="delann" data-id="${a.id}">${L('Padam','Delete')}</button>`:''}</div><p>${esc(a.body)}</p></div>`).join('');
+}
+function chatView(kid){
+  const M=D.msgs.filter(m=>m.kid===kid.id).sort((a,b)=>a.at-b.at),me=S.role==='parent'?'ibubapa':'guru';
+  return `<div class="card"><div class="chat" id="chat">${M.length?M.map(m=>`<div class="bub ${m.from===me?'me':''}"><p>${esc(m.text)}</p><small>${esc(m.name)} · ${dm(m.at)} ${hm(m.at)}</small></div>`).join(''):`<div class="empty"><b>💬</b>${L('Mulakan perbualan tentang ','Start a conversation about ')}${esc(kid.name.split(' ')[0])}.</div>`}</div><form class="send" data-form="msg"><input name="text" placeholder="${L('Tulis mesej…','Write a message…')}" autocomplete="off" maxlength="1000" required data-free="1" aria-label="${L('Mesej','Message')}"><button class="btn">${L('Hantar','Send')}</button></form></div>`;
+}
+
+/* ===== syllabus & solat views ===== */
+const seg=(act,cur,items)=>`<div class="seg" role="tablist">${items.map(([k,n])=>`<button class="${cur===k?'on':''}" data-a="${act}" data-k="${k}" role="tab" aria-selected="${cur===k}">${n}</button>`).join('')}</div>`;
+function hijGrid(){return `<div class="hij">${HIJ.map(([a,n])=>`<div><b>${a}</b><span>${esc(n)}</span></div>`).join('')}</div>`}
+function iqraCard(kid,edit){
+  const q=qrOf(kid.id);
+  const line=q?`${L('Iqra\u2019','Iqra\u2019')} ${q.book}, ${L('muka surat','page')} ${q.page}<div class="muted">${L('Dikemas kini','Updated')} ${dm(q.at)} · ${esc(q.by)}</div>`:`<span class="muted">${L('Belum mula Iqra\u2019','Not started Iqra\u2019 yet')}</span>`;
+  const form=edit?`<form data-form="qr" class="two" style="margin-top:10px;align-items:end"><div class="f" style="margin:0"><label for="qb">${L('Buku Iqra\u2019','Iqra\u2019 book')}</label><select id="qb" name="book">${[1,2,3,4,5,6].map(n=>`<option ${q&&+q.book===n?'selected':''}>${n}</option>`).join('')}</select></div><div class="f" style="margin:0"><label for="qp">${L('Muka surat','Page')}</label><input id="qp" name="page" type="number" min="1" max="40" value="${q?q.page:1}" required></div><button class="btn alt" style="grid-column:1/-1">${L('Simpan bacaan','Save reading')}</button></form>`:'';
+  return `<div class="card"><div class="row"><span style="font-size:26px">📖</span><div class="grow"><b>${line}</b></div></div>${form}<button class="ghost" style="margin-top:10px" data-a="hij">${S.hij?L('Sembunyi huruf hijaiyah','Hide hijaiyah letters'):L('Lihat huruf hijaiyah','Show hijaiyah letters')}</button>${S.hij?`<div style="margin-top:10px">${hijGrid()}</div>`:''}${edit?`<p class="muted" style="margin-top:8px">${L('Rujukan guru untuk hukum tajwid asas: ','Teacher reference for basic tajwid: ')}<a href="${ART.tajwid.u}" target="_blank" rel="noopener">${esc(ART.tajwid.n)}</a></p>`:''}</div>`;
+}
+function subjView(kid,edit){
+  const m=ageM(kid.dob),sj=S.subj,st=sbOf(kid.id);
+  let h='<div class="chips" data-g="subj" style="margin-bottom:10px">'+SJ.map(k=>`<button class="chip ${sj===k?'on':''}" data-a="subj" data-k="${k}">${SUBJ[k].e} ${tx(SUBJ[k].n)}</button>`).join('')+'</div>';
+  if(m<24)return h+`<div class="card empty"><b>🍼</b>${L('Silibus bermula pada umur 2 tahun. Untuk bayi, ikuti tab Perkembangan.','The syllabus starts at age 2. For babies, follow the Development tab.')}</div>`;
+  const p=subjProg(kid,sj);
+  h+=`<div class="card"><div class="row"><span style="font-size:26px">${SUBJ[sj].e}</span><div class="grow"><b>${tx(SUBJ[sj].n)}</b><div class="muted">${p.y}/${p.n} ${L('topik dikuasai untuk umur ini','topics achieved for this age')}</div></div><b style="font-family:'Baloo 2',sans-serif;font-size:24px;color:var(--teal)">${p.p}%</b></div><div class="bar" style="margin-top:8px"><i style="width:${p.p}%;background:${SUBJ[sj].c}"></i></div></div>`;
+  if(sj==='Q')h+=iqraCard(kid,edit);
+  if(sj==='AS')h+=`<button class="btn alt wide" style="margin-bottom:12px" data-a="sub" data-k="solat">🕌 ${L('Buka panduan amali wuduk & solat','Open the wudhu & solat practice guide')}</button>`;
+  h+='<div class="card">'+TOP.filter(t=>t.sj===sj).map(t=>{
+    const r=st[t.k],s=r?r.s:'belum',ok=t.min<=m;
+    const ctrl=edit?(ok?triBtns('sb',t.k,s):''):`<div style="margin-top:6px">${statTag(s)}</div>`;
+    const home=!edit&&ok&&s!=='ya'?`<p><b>${L('Di rumah:','At home:')}</b> ${esc(tx(t.a))}</p>`:'';
+    const act=edit?`<p>${esc(tx(t.a))}</p>`:'';
+    const link=edit&&t.link?`<p><a href="${t.link.u}" target="_blank" rel="noopener">🔗 ${esc(t.link.n)}</a></p>`:'';
+    return `<div class="ms ${ok?'':'dim'}"><span class="dot" style="background:${SUBJ[sj].c}"></span><div class="grow"><div class="muted" style="font-size:11.5px">${L('Umur','Age')} ${t.min<24?t.min+' '+L('bln','mo'):(t.min/12).toFixed(t.min%12?1:0).replace('.',',')+' '+L('thn','yr')}+${ok?'':' · '+L('belum sampai umur','not yet at this age')}</div><div class="t">${esc(tx(t.t))}</div>${ok?ctrl:''}${act}${link}${home}${r&&s!=='belum'&&r.at&&ok?`<p>${L('Dikemas kini','Updated')} ${dm(r.at)} · ${esc(r.by||'')}</p>`:''}</div></div>`;
+  }).join('')+'</div>';
+  return h;
+}
+function solatPlayer(){
+  const W=S.track==='wuduk',list=W?WUDUK:SOLAT,i=Math.min(S.step,list.length-1),x=list[i];
+  const stage=W?`<div class="big" aria-hidden="true">${x.e}</div>`:pose(x.p);
+  return `${seg('track',S.track,[['wuduk','💧 '+L('Wuduk','Wudhu')],['solat','🕌 '+L('Solat','Solat')]])}
+  <div class="card player"><div class="muted">${L('Langkah','Step')} ${i+1} / ${list.length}</div><div class="stage" style="margin-top:8px">${stage}</div><h3>${esc(tx(x.t))}</h3>${x.ar?`<div class="arb ar" lang="ar">${x.ar}</div><div class="rum">${esc(x.r)}</div>`:''}<p>${esc(tx(x.d))}</p><div class="dots">${list.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="nav2"><button class="btn alt" data-a="step" data-d="-1" ${i===0?'disabled':''}>‹ ${L('Sebelum','Back')}</button><button class="btn" data-a="step" data-d="1" ${i===list.length-1?'disabled':''}>${L('Seterusnya','Next')} ›</button></div></div>
+  <p class="muted">${L('Panduan ringkas untuk latihan kanak-kanak. Bacaan penuh, rukun dan sunat diajar bersama ustazah mengikut amalan keluarga.','A simplified guide for children\u2019s practice. Full recitations, obligatory and recommended acts are taught with the ustazah according to family practice.')}</p>`;
+}
+function solatView(kid,edit){
+  let h=solatPlayer();
+  if(kid){const m=ageM(kid.dob),st=sbOf(kid.id);
+    h+=`<div class="sec">${L('Rekod amali','Practice record')}<small class="nm" style="max-width:55%">${esc(short(kid.name))}</small></div><div class="card">`+(m<36?`<p class="muted">${L('Amali solat bermula pada umur 3 tahun.','Solat practice starts at age 3.')}</p>`:TOP.filter(t=>t.sj==='AS').map(t=>{const r=st[t.k],s=r?r.s:'belum',ok=t.min<=m;return `<div class="ms ${ok?'':'dim'}"><span class="dot" style="background:var(--leaf)"></span><div class="grow"><div class="t">${esc(tx(t.t))}</div>${ok?(edit?triBtns('sb',t.k,s):`<div style="margin-top:6px">${statTag(s)}</div>`):`<p>${L('Belum sampai umur','Not yet at this age')}</p>`}</div></div>`}).join(''))+'</div>';}
+  return h;
+}
+
+/* ===== screens ===== */
+const TABS={
+  owner:[['ringkas','📊',['Ringkasan','Overview']],['anak','🧒',['Kanak-kanak','Children']],['guru','👩‍🏫',['Guru','Teachers']],['hebah','📣',['Hebahan','Notices']],['tetap','⚙️',['Tetapan','Settings']]],
+  guru:[['harian','🗓️',['Harian','Daily']],['kembang','🌱',['Perkembangan','Development']],['sihat','🩺',['Kesihatan','Health']],['belajar','📚',['Silibus','Syllabus']],['mesej','💬',['Mesej','Messages']]],
+  parent:[['anak','🏠',['Hari ini','Today']],['kembang','🌱',['Perkembangan','Development']],['sihat','🩺',['Kesihatan','Health']],['belajar','📚',['Pembelajaran','Learning']],['mesej','💬',['Mesej','Messages']]]
+};
+const langSw=()=>`<div class="lang" role="group" aria-label="Bahasa / Language"><button class="${S.lang==='ms'?'on':''}" data-a="lang" data-l="ms" aria-pressed="${S.lang==='ms'}">BM</button><button class="${S.lang==='en'?'on':''}" data-a="lang" data-l="en" aria-pressed="${S.lang==='en'}">EN</button></div>`;
+function topbar(title,sub){
+  return `<div class="top">${MARK(38)}<div class="grow"><h1 class="nm">${esc(title)}</h1><div class="sub nm">${esc(sub)}</div></div><div class="tools"><span class="live ${MODE==='live'?'':'demo'}"><i></i><span>${MODE==='live'?L('Langsung','Live'):MODE==='local'?L('Peranti ini','This device'):'Demo'}</span></span>${langSw()}<button class="ghost" data-a="logout">${L('Keluar','Log out')}</button></div></div>`;
+}
+const showMock=()=>MODE==='demo'||!!cfg().mock;
+const modeNote=()=>MODE==='local'?L('Data disimpan dalam pelayar telefon ini sahaja. Untuk berkongsi data antara guru dan ibu bapa, sambungkan Firebase (lihat README).','Data is saved in this phone\u2019s browser only. To share data between teachers and parents, connect Firebase (see README).'):MODE==='demo'?L('Mod demo: data contoh tidak disimpan.','Demo mode: sample data is not saved.'):L('Data dikongsi secara langsung melalui Firebase.','Data is shared live through Firebase.');
+const ownerPass=()=>cfg().ownerPass||'TUNAS-2026';
+const staffUser=st=>String(st.user||String(st.name||'').trim().split(/\s+/).pop()||st.id).toLowerCase();
+const parentPass=k=>{const d=String(k.phone||'').replace(/\D/g,'');return d.length>=4?d.slice(-4):String(k.code||'')};
+function demoRows(){
+  const row=(role,u,p,note,ic)=>`<div class="drow"><span class="pill">${ic} ${role}</span><div class="cred"><b>${esc(u)}</b> <span class="sep">/</span> <b>${esc(p)}</b>${note?`<small>${esc(note)}</small>`:''}</div><button type="button" class="btn sm alt" data-a="fill" data-u="${esc(u)}" data-p="${esc(p)}">${L('Guna','Use')}</button></div>`;
+  let h=row(L('Pengusaha','Operator'),'pengusaha',ownerPass(),cfg().name||'','🏡');
+  D.staff.slice().sort((a,b)=>a.id.localeCompare(b.id)).forEach(st=>{h+=row(L('Guru','Teacher'),staffUser(st),String(st.pin),st.name+' · '+roomName(st.room),'👩‍🏫')});
+  const fams=[...new Set(D.kids.map(z=>z.family||z.id))].map(f=>D.kids.filter(z=>(z.family||z.id)===f).sort((a,b)=>String(a.code).localeCompare(String(b.code))));
+  fams.sort((a,b)=>b.length-a.length).slice(0,4).forEach(ks=>{h+=row(L('Ibu bapa','Parent'),ks[0].code,parentPass(ks[0]),(ks[0].parent||'')+' · '+ks.length+' '+L('anak','child'+(ks.length>1?'ren':'')),'👨‍👩‍👧')});
+  return h+(fams.length>4?`<button type="button" class="btn sm alt wide" style="margin-top:8px" data-a="sheet" data-t="mock">${L('Lihat semua','See all')} ${fams.length} ${L('keluarga','families')}</button>`:'');
+}
+function screenLogin(){
+  const err=S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:'';
+  return `<div class="row" style="justify-content:flex-end;margin-bottom:6px">${langSw()}</div>
+  <section class="hero">${MARK(64)}<div class="grow"><h1>Tunas360</h1><div class="tl2">${L('Sistem Pemantauan Perkembangan & Kesihatan Awal Kanak-kanak','Early Childhood Development & Health Monitoring System')}</div>${cfg().name?`<div class="tl2" style="font-weight:600;color:var(--ink)">${esc(cfg().name)}</div>`:''}</div></section>
+  <p class="intro">${L('Guru mencatat hari anak di taska. Ibu bapa melihatnya serta-merta di telefon, dan pengusaha memantau keseluruhan taska dari satu tempat.','Teachers record each child\u2019s day at the taska. Parents see it instantly on their phones, and the operator monitors the whole taska from one place.')}</p>
+  <div class="duo"><button class="btn alt" data-a="install" style="grid-column:1/-1">📲 ${L('Pasang di telefon','Install on phone')}</button></div>
+  <form class="card" data-form="login" style="margin-top:12px" autocomplete="off">
+    <h3 style="font-size:20px">${L('Log masuk','Sign in')}</h3>
+    <div class="f" style="margin-top:8px"><label for="lu">${L('Nama pengguna','Username')}</label><input id="lu" name="u" value="${esc(S.lu||'')}" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+    <div class="f"><label for="lpw">${L('Kata laluan','Password')}</label><div class="row" style="gap:8px"><input id="lpw" name="p" type="${S.pwShow?'text':'password'}" value="${esc(S.lp||'')}" required><button type="button" class="btn alt" data-a="showpw" style="flex:none">${S.pwShow?L('Sorok','Hide'):L('Tunjuk','Show')}</button></div></div>
+    <p class="muted">${L('Nama pengguna menentukan akaun: "pengusaha", nama guru, atau kod anak untuk ibu bapa. Kata laluan ibu bapa ialah 4 digit terakhir nombor telefon yang didaftarkan.','The username decides the account: "pengusaha", a teacher\u2019s name, or the child code for parents. A parent\u2019s password is the last 4 digits of the registered phone number.')}</p>
+    ${showMock()?`<div class="demo" data-g="demo"><b>${L('Akaun contoh','Example accounts')}</b><div class="muted" style="margin-bottom:4px">${L('Tekan Guna untuk isi nama pengguna dan kata laluan, kemudian tekan Masuk.','Tap Use to fill the username and password, then tap Sign in.')}</div>${demoRows()}</div>`:''}
+    ${err}
+    <button class="btn wide" data-g="signin" style="background:var(--sun);color:#16323A;font-weight:700">${L('Masuk','Sign in')}</button>
+  </form>
+  <p class="muted">${L('Log masuk ini memisahkan peranan pada telefon atau tablet yang dikongsi. Siapa yang boleh membuka app ditentukan oleh siapa yang dikongsikan pautan.','This sign-in separates roles on a shared phone or tablet. Who can open the app at all is decided by who the link is shared with.')}</p>
+  <p class="muted">${modeNote()}</p>`;
+}
+function silibusCoverage(){
+  return SJ.map(sj=>{const ks=D.kids.filter(k=>ageM(k.dob)>=24);const ps=ks.map(k=>subjProg(k,sj)).filter(p=>p.n);const avg=ps.length?Math.round(ps.reduce((s,p)=>s+p.p,0)/ps.length):0;
+    return `<div class="sbar"><div class="row"><span>${SUBJ[sj].e}</span><span class="grow nm">${tx(SUBJ[sj].n)}</span><b>${avg}%</b></div><div class="bar"><i style="width:${avg}%;background:${SUBJ[sj].c}"></i></div></div>`}).join('');
+}
+function kidSubjBars(kid){
+  if(ageM(kid.dob)<24)return '';
+  return `<div class="sec">${L('Silibus','Syllabus')}</div><div class="card">`+SJ.map(sj=>{const p=subjProg(kid,sj);if(!p.n)return '';return `<div class="sbar"><div class="row"><span>${SUBJ[sj].e}</span><span class="grow nm">${tx(SUBJ[sj].n)}</span><b>${p.y}/${p.n}</b></div><div class="bar"><i style="width:${p.p}%;background:${SUBJ[sj].c}"></i></div></div>`}).join('')+(qrOf(kid.id)?`<p class="muted">📖 Iqra\u2019 ${qrOf(kid.id).book}, ${L('muka surat','page')} ${qrOf(kid.id).page}</p>`:'')+'</div>';
+}
+function scrOwner(){
+  const t=S.tab;let h=topbar(cfg().name||'Tunas360',L('Tunas360 · Panel pengusaha','Tunas360 · Operator panel'));
+  if(t==='ringkas'){
+    const td=today(),att=D.att.filter(a=>a.day===td&&kidById(a.kid)),present=att.filter(a=>!a.out);
+    const flags=D.logs.filter(l=>l.day===td&&isFlag(l)&&kidById(l.kid));
+    h+=`<div class="stats"><div class="stat"><b>${D.kids.length}</b><span>${L('anak berdaftar','children enrolled')}</span></div><div class="stat"><b>${att.length}</b><span>${L('hadir hari ini','present today')}</span></div><div class="stat"><b>${present.length}</b><span>${L('masih di taska','still at taska')}</span></div><div class="stat ${flags.length?'warn':''}"><b>${flags.length}</b><span>${L('amaran kesihatan','health alerts')}</span></div></div>`;
+    h+=`<div class="sec">${L('Kehadiran ikut bilik','Attendance by room')}</div><div class="card">`+RK.map(r=>{const ks=D.kids.filter(k=>kidRoom(k)===r);const n=ks.filter(k=>attOf(k.id)).length;const p=ks.length?Math.round(n/ks.length*100):0;return `<div style="margin:8px 0"><div class="row"><span class="grow nm">${tx(ROOMS[r])}</span><b>${n}/${ks.length}</b></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')+'</div>';
+    const alg=D.kids.filter(k=>k.allergy&&attOf(k.id)&&!attOf(k.id).out);
+    h+=`<div class="sec">${L('Perlu perhatian','Needs attention')}</div><div class="card" data-g="flags">${flags.length?'<ul class="tl">'+flags.map(l=>{const k=kidById(l.kid);return `<li class="flag"><span class="t">${hm(l.at)}</span><span class="e">${LE(l.type)}</span><span class="x"><b>${esc(short(k.name))}: ${logText(l)}</b>${l.note?`<div>${esc(l.note)}</div>`:''}<div>${esc(l.by)}</div></span></li>`}).join('')+'</ul>':`<div class="empty"><b>✅</b>${L('Tiada suhu tinggi atau insiden hari ini.','No high temperature or incidents today.')}</div>`}
+    ${alg.length?`<div class="lbl" style="margin-top:6px">${L('Alahan anak yang berada di taska','Allergies of children on site')}</div>`+alg.map(k=>`<div class="li"><span>⚠️</span><span class="grow nm">${esc(k.name)}</span><span class="tag warn">${esc(k.allergy)}</span></div>`).join(''):''}</div>`;
+    h+=`<div class="sec">${L('Liputan silibus','Syllabus coverage')}<small>${L('anak 2 tahun ke atas','children aged 2+')}</small></div><div class="card" data-g="cover">${silibusCoverage()}</div>`;
+    const mAvg=D.kids.length?Math.round(D.kids.reduce((s,k)=>{const b=bandOf(k.dob),st=msOf(k.id),it=MS.filter(m=>m.b===b.k);return s+it.filter(m=>st[m.k]&&st[m.k].s==='ya').length/it.length},0)/D.kids.length*100):0;
+    h+=`<div class="sec">${L('Pencapaian perkembangan','Development progress')}</div><div class="card"><div class="row"><b style="font-family:'Baloo 2',sans-serif;font-size:30px;color:var(--teal)">${mAvg}%</b><p class="grow muted" style="margin:0">${L('Purata kemahiran "sudah boleh" bagi peringkat umur semasa setiap anak.','Average share of skills "achieved" for each child\u2019s current age stage.')}</p></div></div>`;
+    const recent=D.logs.filter(l=>kidById(l.kid)).sort((a,b)=>b.at-a.at).slice(0,8);
+    h+=`<div class="sec">${L('Aktiviti terkini','Latest activity')}</div><div class="card">${recent.length?'<ul class="tl">'+recent.map(l=>{const k=kidById(l.kid);return `<li><span class="t">${hm(l.at)}</span><span class="e">${LE(l.type)}</span><span class="x"><b class="nm" style="display:block">${esc(short(k.name))}</b><div>${logText(l)} · ${esc(l.by)}</div></span></li>`}).join('')+'</ul>':`<div class="empty">${L('Belum ada catatan.','No entries yet.')}</div>`}</div>`;
+  }
+  if(t==='anak'){
+    h+=`<button class="btn wide" data-g="addkid" data-a="sheet" data-t="kid">+ ${L('Daftar anak baharu','Enrol a new child')}</button><div style="height:10px"></div>`;
+    h+=D.kids.length?D.kids.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(k=>`<div class="card kid"><div class="row"><div class="av">${esc(k.emoji||'🐣')}</div><button class="plain grow" data-a="sheet" data-t="kidview" data-id="${k.id}"><div class="nmline nm">${esc(k.name)}</div><div class="muted nm">${ageTxt(k.dob)} · ${esc(roomName(kidRoom(k)))}</div></button><button class="btn sm alt" data-a="sheet" data-t="kid" data-id="${k.id}">${L('Sunting','Edit')}</button></div><div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><span class="tag">${esc(k.code)} / ${esc(parentPass(k))}</span><button class="btn sm alt" data-a="copy" data-v="${esc(L('Tunas360 '+(cfg().name||'')+' | Nama pengguna: '+k.code+' | Kata laluan: '+parentPass(k),'Tunas360 '+(cfg().name||'')+' | Username: '+k.code+' | Password: '+parentPass(k)))}">${L('Salin log masuk','Copy sign-in')}</button><button class="btn sm alt" data-a="sheet" data-t="kidview" data-id="${k.id}">${L('Lihat','View')}</button>${k.allergy?`<span class="tag warn">${esc(k.allergy)}</span>`:''}</div></div>`).join(''):`<div class="card empty"><b>🧒</b>${L('Daftar anak pertama untuk mula.','Enrol the first child to begin.')}</div>`;
+  }
+  if(t==='guru'){
+    h+=`<button class="btn wide" data-g="addstaff" data-a="sheet" data-t="staff">+ ${L('Tambah guru / pengasuh','Add teacher / caregiver')}</button><div style="height:10px"></div><div class="card">`+(D.staff.length?D.staff.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<div class="li"><div class="av" style="background:var(--teal2)">👩‍🏫</div><div class="grow"><div class="nm" style="font-weight:600">${esc(s.name)}</div><div class="muted wn">${esc(roomName(s.room))} · ${L('Nama pengguna','Username')}: <b>${esc(staffUser(s))}</b></div></div><button class="btn sm alt" data-a="sheet" data-t="staff" data-id="${s.id}">${L('Sunting','Edit')}</button></div>`).join(''):`<div class="empty">${L('Belum ada guru.','No teachers yet.')}</div>`)+`</div><p class="muted">${L('Setiap guru masuk dengan nama pengguna dan PIN masing-masing. Beritahu PIN secara peribadi.','Each teacher signs in with their own username and PIN. Share PINs privately.')}</p>`;
+  }
+  if(t==='hebah'){
+    h+=`<form class="card" data-form="ann"><h3>${L('Hebahan baharu','New notice')}</h3><div class="f"><label for="a1">${L('Tajuk','Title')}</label><input id="a1" name="title" maxlength="120" required></div><div class="f"><label for="a2">${L('Mesej','Message')}</label><textarea id="a2" name="body" maxlength="2000" required></textarea></div><button class="btn wide">${L('Hantar kepada semua ibu bapa dan guru','Send to all parents and teachers')}</button></form><div class="sec">${L('Hebahan terkini','Recent notices')}</div>${annView()||`<div class="card empty">${L('Belum ada hebahan.','No notices yet.')}</div>`}`;
+  }
+  if(t==='tetap'){
+    h+=`<form class="card" data-form="cfg"><h3>${L('Maklumat taska','Taska details')}</h3><div class="f"><label for="c1">${L('Nama taska','Taska name')}</label><input id="c1" name="name" value="${esc(cfg().name||'')}" maxlength="80" required></div><div class="f"><label for="c2">${L('Kata laluan pengusaha (nama pengguna: pengusaha)','Operator password (username: pengusaha)')}</label><input id="c2" name="ownerPass" value="${esc(ownerPass())}" minlength="6" maxlength="30" required></div><button class="btn wide">${L('Simpan','Save')}</button></form>
+    <div class="card" data-g="guidecard"><h3>❓ ${L('Panduan penggunaan','User guide')}</h3><p>${L('Panduan langkah demi langkah ditandakan terus di dalam app. Matikan jika tidak mahu ia muncul.','The step-by-step guide is marked directly inside the app. Turn it off if you do not want it to appear.')}</p>${guideSwitch()}<button class="btn alt wide" style="margin-top:10px" data-a="sheet" data-t="guide">${L('Buka senarai langkah','Open the step list')}</button></div>
+    <div class="card"><h3>${L('Akaun demo','Demo accounts')}</h3><p>${L('Senarai akaun demo memaparkan PIN guru dan kod anak di skrin log masuk. Matikan selepas latihan supaya maklumat ini tidak kelihatan kepada semua.','The demo account list shows teacher PINs and child codes on the sign-in screen. Turn it off after training so these details are not visible to everyone.')}</p><button class="btn ${cfg().mock?'warn':'alt'} wide" data-a="togglemock">${cfg().mock?L('Sembunyikan senarai akaun demo','Hide the demo account list'):L('Paparkan senarai akaun demo','Show the demo account list')}</button></div>
+    <div class="card" data-g="datacard"><h3>💾 ${L('Data','Data')}</h3><p>${modeNote()}</p><div class="two"><button class="btn alt" data-a="export">⬇️ ${L('Muat turun salinan','Download backup')}</button><button class="btn alt" data-a="import">⬆️ ${L('Pulihkan salinan','Restore backup')}</button></div>${MODE==='local'?`<button class="btn warn wide" style="margin-top:10px" data-a="ask" data-do="resetLocal">${L('Set semula ke data contoh','Reset to sample data')}</button>`:''}<input type="file" id="impfile" accept="application/json,.json" hidden></div>
+    ${MODE==='live'&&!D.kids.length?`<div class="card"><h3>${L('Data contoh','Sample data')}</h3><p>${L('Muatkan 20 anak, 15 keluarga dan 5 guru Taska Little Kids Iman untuk latihan.','Load 20 children, 15 families and 5 teachers of Taska Little Kids Iman for training.')}</p><button class="btn alt wide" data-a="ask" data-do="loadDemo">${L('Muatkan data contoh','Load sample data')}</button></div>`:''}
+    <div class="card"><h3>${L('Cara akaun berfungsi','How the accounts work')}</h3><p>${L('Pengusaha masuk dengan nama pengguna "pengusaha". Guru masuk dengan nama pengguna dan PIN. Ibu bapa masuk dengan kod anak dan 4 digit akhir telefon; adik-beradik dipaparkan sekali.','The operator signs in with the username "pengusaha". Teachers use their username and PIN. Parents use the child code and the last 4 phone digits; siblings appear together.')}</p><p>${L('PIN dan kod ini ialah kawalan ringkas dalam aplikasi, bukan sistem keselamatan penuh. Kongsi pautan hanya dengan guru dan ibu bapa taska anda, dan elakkan menyimpan maklumat sangat sensitif seperti nombor MyKid.','These PINs and codes are simple in-app controls, not full security. Share the link only with your teachers and parents, and avoid storing very sensitive details such as MyKid numbers.')}</p></div>`;
+  }
+  return h;
+}
+function scrGuru(){
+  const me=meStaff();let h=topbar(me?me.name:'Guru',cfg().name||'Tunas360');
+  const all=myKids(),t=S.tab;
+  if(t==='harian'){
+    if(S.room===null)S.room=(me&&roomKey(me.room))||'all';
+    const list=all.filter(k=>S.room==='all'||kidRoom(k)===S.room);
+    const att=list.filter(k=>attOf(k.id)).length;
+    h+=`<div class="chips" style="margin-bottom:10px">${['all',...RK].map(r=>`<button class="chip ${S.room===r?'on':''}" data-a="room" data-r="${r}">${esc(r==='all'?L('Semua','All'):tx(ROOMS[r]))}</button>`).join('')}</div>`;
+    h+=`<p class="muted">${new Date().toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})} · ${att}/${list.length} ${L('hadir','present')}</p>`;
+    h+=annView();
+    h+=list.length?list.map(k=>{const a=attOf(k.id),Lg=logsOf(k.id,today()),last=Lg[Lg.length-1];
+      const btn=!a?`<button class="btn sm" data-a="checkin" data-id="${k.id}">${L('Daftar masuk','Check in')}</button>`:!a.out?`<button class="btn sm alt" data-a="sheet" data-t="checkout" data-id="${k.id}">${L('Daftar keluar','Check out')}</button>`:`<span class="tag">${L('Keluar','Out')} ${hm(a.out)}</span>`;
+      return `<div class="card kid"><div class="row"><div class="av">${esc(k.emoji||'🐣')}</div><button class="plain grow" data-a="sheet" data-t="day" data-id="${k.id}"><div class="nmline nm">${esc(k.name)}</div><div class="muted nm">${ageTxt(k.dob)}${last?' · '+LE(last.type)+' '+hm(last.at):''}</div></button>${btn}</div>${k.allergy||k.med?`<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${k.allergy?`<span class="tag warn">${L('Alahan','Allergy')}: ${esc(k.allergy)}</span>`:''}${k.med?`<span class="tag sun">${esc(k.med)}</span>`:''}</div>`:''}${a&&!a.out?`<div class="qlog">${QUICK.map(q=>`<button data-a="sheet" data-t="log" data-q="${q}" data-id="${k.id}"><span>${LOGT[q].e}</span>${tx(LOGT[q].n)}</button>`).join('')}<button data-a="sheet" data-t="day" data-id="${k.id}"><span>📋</span>${L('Hari ini','Today')}</button></div>`:''}</div>`}).join(''):`<div class="card empty"><b>🧒</b>${L('Tiada anak dalam bilik ini.','No children in this room.')}</div>`;
+  }
+  const none=`<div class="card empty">${L('Belum ada anak berdaftar.','No children enrolled yet.')}</div>`;
+  if(t==='kembang'){const kp=kidPicker(all),k=kidById(S.kid);h+=kp+(k?`<div class="card">${kidHead(k)}</div>`+devView(k,true):none)}
+  if(t==='sihat'){const kp=kidPicker(all),k=kidById(S.kid);h+=kp+(k?`<div class="card">${kidHead(k)}</div>`+healthView(k,'guru'):none)}
+  if(t==='belajar'){
+    h+=seg('sub',S.sub,[['silibus','📚 '+L('Silibus','Syllabus')],['solat','🕌 '+L('Amali Solat','Solat')],['bank','🎨 '+L('Aktiviti','Activities')]]);
+    if(S.sub==='silibus'){const ks=all.filter(k=>ageM(k.dob)>=24);const kp=kidPicker(ks),k=kidById(S.kid);h+=kp+(k&&ageM(k.dob)>=24?`<div class="card">${kidHead(k)}</div>`+subjView(k,true):none)}
+    if(S.sub==='solat'){const ks=all.filter(k=>ageM(k.dob)>=36);const kp=kidPicker(ks),k=kidById(S.kid);h+=kp+solatView(k&&ageM(k.dob)>=36?k:null,true)}
+    if(S.sub==='bank'){
+      const bk=S.lib;
+      h+=`<button class="btn wide" data-a="sheet" data-t="post">+ ${L('Kongsi aktiviti sendiri','Share your own activity')}</button><div class="sec">${L('Bank aktiviti pembelajaran','Learning activity bank')}</div><div class="chips">${[['all',L('Semua','All')],...BANDS.map(b=>[b.k,tx(b.n)])].map(([k,n])=>`<button class="chip ${bk===k?'on':''}" data-a="lib" data-k="${k}">${n}</button>`).join('')}</div>`;
+      h+=LIB.filter(l=>bk==='all'||l.b===bk).map(l=>`<article class="card post"><div class="row" style="flex-wrap:wrap;gap:6px"><span class="tag" style="background:${DOM[l.d].c};color:#fff">${tx(DOM[l.d].n)}</span><span class="tag">${tx(BANDS.find(b=>b.k===l.b).n)}</span><span class="muted" style="margin-left:auto;white-space:nowrap">${l.min} min</span></div><h3 style="margin-top:6px">${esc(tx(l.t))}</h3><p>${esc(tx(l.o))}</p><p class="muted"><b>${L('Bahan:','Materials:')}</b> ${esc(tx(l.bahan))}</p><ol class="steps">${tx(l.l).map(s=>`<li>${esc(s)}</li>`).join('')}</ol><button class="btn sm alt" style="margin-top:8px" data-a="sheet" data-t="post" data-lib="${l.id}">${L('Kongsi dengan ibu bapa','Share with parents')}</button></article>`).join('');
+      h+=`<div class="sec">${L('Telah dikongsi','Already shared')}</div>`+feedView(null,'guru');
+    }
+  }
+  if(t==='mesej'){const kp=kidPicker(all),k=kidById(S.kid);h+=kp+(k?`<div class="card">${kidHead(k)}</div>`+chatView(k):none)}
+  return h;
+}
+function scrParent(){
+  const list=myKids();
+  if(!list.length)return topbar(L('Ibu Bapa','Parent'),cfg().name||'')+`<div class="card"><p>${L('Kod anak tidak lagi sah atau anak telah dikeluarkan daripada sistem. Sila dapatkan kod baharu daripada taska.','The child code is no longer valid or the child was removed. Please get a new code from the taska.')}</p><button class="btn wide" data-a="logout">${L('Masukkan kod lain','Enter another code')}</button></div>`;
+  const kp=kidPicker(list),k=kidById(S.kid),t=S.tab;let h=topbar(short(k.name),cfg().name||'Tunas360')+kp;
+  if(t==='anak')h+=`<div class="card">${kidHead(k)}</div>${annView()}${daySummary(k)}<div class="sec">${L('Hari ini','Today')}<small>${L('dikemas kini serta-merta','updates instantly')}</small></div><div class="card">${timeline(k)}</div><button class="btn wide" data-a="sheet" data-t="home" data-id="${k.id}">🏠 ${L('Hantar nota dari rumah','Send a note from home')}</button><p class="muted" style="margin-top:8px">${L('Beritahu guru tentang tidur malam, sarapan, ubat yang dibawa atau apa-apa perubahan pada anak pagi ini.','Tell the teacher about last night\u2019s sleep, breakfast, medicine sent, or any change in your child this morning.')}</p><button class="btn alt wide" style="margin-top:10px" data-a="sheet" data-t="addcode">+ ${L('Tambah anak lain (kod)','Add another child (code)')}</button>`;
+  if(t==='kembang')h+=devView(k,false);
+  if(t==='sihat')h+=healthView(k,'parent');
+  if(t==='belajar'){
+    h+=seg('sub',S.sub==='bank'?'aktiviti':S.sub,[['silibus','📚 '+L('Silibus','Syllabus')],['solat','🕌 '+L('Amali Solat','Solat')],['aktiviti','🎨 '+L('Di taska','At taska')]]);
+    if(S.sub==='silibus')h+=subjView(k,false);
+    else if(S.sub==='solat')h+=solatView(ageM(k.dob)>=36?k:null,false)+(ageM(k.dob)<36?`<p class="muted">${L('Rekod amali bermula pada umur 3 tahun. Panduan ini boleh digunakan bersama anak di rumah.','The practice record starts at age 3. You can use this guide with your child at home.')}</p>`:'');
+    else{
+      const b=bandOf(k.dob),st=msOf(k.id),todo=MS.filter(m=>m.b===b.k&&(!st[m.k]||st[m.k].s!=='ya')).slice(0,3);
+      if(todo.length)h+=`<div class="sec">${L('Sambung di rumah minggu ini','Continue at home this week')}</div><div class="card">`+todo.map(m=>`<div class="ms"><span class="dot" style="background:${DOM[m.d].c}"></span><div class="grow"><div class="t">${esc(tx(m.t))}</div><p>${esc(tx(m.h))}</p></div></div>`).join('')+'</div>';
+      h+=`<div class="sec">${L('Aktiviti di taska','Activities at the taska')}</div>`+feedView(k,'parent');
+    }
+  }
+  if(t==='mesej')h+=chatView(k);
+  return h;
+}
+
+/* ===== sheets ===== */
+function sheetHTML(){
+  const s=S.sheet;if(!s)return '';const k=s.id?kidById(s.id):null;let b='';
+  if(s.t==='kid'){
+    const x=(s.id&&kidById(s.id))||{};const rk=x.room?roomKey(x.room):'';
+    b=`<h2>${s.id?L('Sunting anak','Edit child'):L('Daftar anak baharu','Enrol a new child')}</h2><form data-form="kid"><div class="f"><label for="k1">${L('Nama penuh','Full name')}</label><input id="k1" name="name" value="${esc(x.name)}" maxlength="80" required></div><div class="two"><div class="f"><label for="k2">${L('Tarikh lahir','Date of birth')}</label><input id="k2" type="date" name="dob" value="${esc(x.dob)}" max="${today()}" required></div><div class="f"><label for="k3">${L('Jantina','Sex')}</label><select id="k3" name="gender"><option value="L" ${x.gender==='L'?'selected':''}>${L('Lelaki','Male')}</option><option value="P" ${x.gender==='P'?'selected':''}>${L('Perempuan','Female')}</option></select></div></div>
+    <div class="two"><div class="f"><label for="k4">${L('Bilik','Room')}</label><select id="k4" name="room"><option value="">${L('Ikut umur','By age')}</option>${RK.map(r=>`<option value="${r}" ${rk===r?'selected':''}>${tx(ROOMS[r])}</option>`).join('')}</select></div><div class="f"><label for="k5">${L('Ikon','Icon')}</label><select id="k5" name="emoji">${EMOJI.map(e=>`<option ${x.emoji===e?'selected':''}>${e}</option>`).join('')}</select></div></div>
+    <div class="f"><label for="k6">${L('Alahan (makanan / ubat)','Allergies (food / medicine)')}</label><input id="k6" name="allergy" value="${esc(x.allergy)}" maxlength="120"></div><div class="f"><label for="k7">${L('Keadaan perubatan / arahan khas','Medical conditions / special instructions')}</label><input id="k7" name="med" value="${esc(x.med)}" maxlength="160"></div>
+    <div class="two"><div class="f"><label for="k8">${L('Nama ibu bapa / penjaga','Parent / guardian name')}</label><input id="k8" name="parent" value="${esc(x.parent)}" maxlength="80"></div><div class="f"><label for="k9">${L('Telefon (4 digit akhir = kata laluan ibu bapa)','Phone (last 4 digits = parent password)')}</label><input id="k9" name="phone" inputmode="tel" value="${esc(x.phone)}" maxlength="20"></div></div>
+    <div class="f"><label for="k10">${L('Keluarga (anak dengan kod keluarga sama dipaparkan bersama)','Family (children with the same family code appear together)')}</label><select id="k10" name="family"><option value="">${L('Keluarga baharu','New family')}</option>${[...new Set(D.kids.map(z=>z.family).filter(Boolean))].sort().map(f=>{const p=D.kids.find(z=>z.family===f);return `<option value="${esc(f)}" ${x.family===f?'selected':''}>${esc(f)} · ${esc(p?p.parent:'')}</option>`}).join('')}</select></div>
+    <button class="btn wide">${s.id?L('Simpan perubahan','Save changes'):L('Daftar dan jana kod','Enrol and create code')}</button></form>${s.id?`<button class="btn alt wide" style="margin-top:10px" data-a="ask" data-do="newcode" data-id="${s.id}">${L('Jana kod ibu bapa baharu','Create a new parent code')}</button><button class="btn warn wide" style="margin-top:8px" data-a="ask" data-do="delkid" data-id="${s.id}">${L('Keluarkan anak daripada sistem','Remove child from the system')}</button>`:''}`;
+  }
+  if(s.t==='staff'){
+    const x=(s.id&&D.staff.find(z=>z.id===s.id))||{};const rk=roomKey(x.room)||'';
+    b=`<h2>${s.id?L('Sunting guru','Edit teacher'):L('Tambah guru','Add teacher')}</h2><form data-form="staff"><div class="f"><label for="g1">${L('Nama','Name')}</label><input id="g1" name="name" value="${esc(x.name)}" maxlength="60" required></div><div class="f"><label for="g4">${L('Nama pengguna (kosongkan untuk guna perkataan akhir nama)','Username (leave blank to use the last word of the name)')}</label><input id="g4" name="user" value="${esc(x.user||'')}" maxlength="20" autocapitalize="none" pattern="[A-Za-z0-9._-]+"></div><div class="two"><div class="f"><label for="g2">PIN (4–6 ${L('digit','digits')})</label><input id="g2" name="pin" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" value="${esc(x.pin)}" required></div><div class="f"><label for="g3">${L('Bilik utama','Main room')}</label><select id="g3" name="room"><option value="">${L('Semua bilik','All rooms')}</option>${RK.map(r=>`<option value="${r}" ${rk===r?'selected':''}>${tx(ROOMS[r])}</option>`).join('')}</select></div></div><button class="btn wide">${L('Simpan','Save')}</button></form>${s.id?`<button class="btn warn wide" style="margin-top:10px" data-a="ask" data-do="delstaff" data-id="${s.id}">${L('Padam guru','Delete teacher')}</button>`:''}`;
+  }
+  if(s.t==='log'&&k){
+    const q=s.q;let f='';
+    const note=(ph)=>`<div class="f"><label for="l2">${L('Nota','Note')}</label><input id="l2" name="note" maxlength="200" placeholder="${esc(ph||'')}"></div>`;
+    if(q==='makan')f=`<div class="f"><label for="l1">${L('Berapa banyak dimakan','How much was eaten')}</label>${optSel('makan','val','l1')}</div>`+note(L('Menu, contoh: bubur ayam sayur','Menu, e.g. chicken vegetable porridge'));
+    if(q==='susu')f=`<div class="f"><label for="l1">${L('Jumlah (ml)','Amount (ml)')}</label><input id="l1" name="val" type="number" min="0" max="1000" step="10" required></div>`+note(L('Susu ibu / formula','Breast milk / formula'));
+    if(q==='tidur')f=`<div class="f"><label for="l1">${L('Tempoh tidur (minit)','Nap length (minutes)')}</label><input id="l1" name="val" type="number" min="0" max="600" step="5" required></div>`+note(L('Lena / kerap terjaga','Sound / woke often'));
+    if(q==='lampin')f=`<div class="f"><label for="l1">${L('Jenis','Type')}</label>${optSel('lampin','val','l1')}</div>`+note('');
+    if(q==='suhu')f=`<div class="f"><label for="l1">${L('Suhu (°C)','Temperature (°C)')}</label><input id="l1" name="val" type="number" min="34" max="43" step="0.1" required></div>`+note(L('Tindakan, contoh: diberi air, dipantau','Action, e.g. gave water, monitoring'))+`<p class="muted">${L('37.5°C ke atas ditanda sebagai amaran dan terus kelihatan kepada ibu bapa dan pengusaha.','37.5°C and above is flagged and shown immediately to parents and the operator.')}</p>`;
+    if(q==='ubat')f=`<div class="f"><label for="l1">${L('Nama ubat dan dos','Medicine name and dose')}</label><input id="l1" name="val" maxlength="120" required></div>`+note('')+`<label class="vx"><input type="checkbox" name="izin" required><span class="grow">${L('Ada kebenaran bertulis ibu bapa, dan dos mengikut label atau preskripsi','Written parental consent is on file, and the dose follows the label or prescription')}</span></label>`;
+    if(q==='mood')f=`<div class="f"><label for="l1">Mood</label>${optSel('mood','val','l1')}</div>`+note('');
+    if(q==='insiden')f=`<div class="f"><label for="l1">${L('Apa berlaku','What happened')}</label><input id="l1" name="val" maxlength="160" required></div><div class="f"><label for="l2">${L('Tindakan diambil','Action taken')}</label><textarea id="l2" name="note" maxlength="600" required></textarea></div>`;
+    if(q==='nota')f=`<div class="f"><label for="l1">${L('Nota untuk ibu bapa','Note for parents')}</label><textarea id="l1" name="val" maxlength="600" required></textarea></div>`;
+    b=`<h2>${LOGT[q].e} ${tx(LOGT[q].n)}</h2><p class="muted nm">${esc(k.name)}</p>${k.allergy&&q==='makan'?`<p class="err">${L('Alahan','Allergy')}: ${esc(k.allergy)}</p>`:''}<form data-form="log" data-q="${q}">${f}<button class="btn wide">${L('Simpan','Save')}</button></form>`;
+  }
+  if(s.t==='checkout'&&k)b=`<h2>${L('Daftar keluar','Check out')}</h2><p class="muted nm">${esc(k.name)}</p><form data-form="checkout"><div class="f"><label for="o1">${L('Diambil oleh','Picked up by')}</label><input id="o1" name="pickup" value="${esc(k.parent||'')}" maxlength="80" required></div><button class="btn wide">${L('Sahkan daftar keluar','Confirm check-out')}</button></form>`;
+  if(s.t==='day'&&k)b=`${kidHead(k)}<div class="sec">${L('Hari ini','Today')}</div>${timeline(k)}`;
+  if(s.t==='kidview'&&k)b=`${kidHead(k)}<p class="muted nm" style="margin-top:8px">👨‍👩‍👧 ${esc(k.parent||'-')} · ${esc(k.phone||'-')}</p><div class="card flat" style="margin-top:8px"><div class="ringwrap">${ring(k,96)}${legend(k)}</div></div>${daySummary(k)}${kidSubjBars(k)}<div class="sec">${L('Hari ini','Today')}</div>${timeline(k)}`;
+  if(s.t==='home'&&k)b=`<h2>🏠 ${L('Nota dari rumah','Note from home')}</h2><p class="muted nm">${esc(k.name)}</p><form data-form="home"><div class="f"><label for="h1">${L('Tidur malam tadi','Sleep last night')}</label>${optSel('tidurM','ht','h1',L('Tidak dinyatakan','Not stated'))}</div><div class="f"><label for="h2">${L('Sarapan','Breakfast')}</label>${optSel('sarapan','hs','h2',L('Tidak dinyatakan','Not stated'))}</div><div class="f"><label for="h3">${L('Ubat dibawa (nama, dos, masa). Dengan mengisi ruang ini, saya memberi kebenaran.','Medicine sent (name, dose, time). By filling this in, I give consent.')}</label><input id="h3" name="hu" maxlength="160"></div><div class="f"><label for="h4">${L('Nota lain','Other notes')}</label><textarea id="h4" name="note" maxlength="600"></textarea></div><button class="btn wide">${L('Hantar kepada guru','Send to teacher')}</button></form>`;
+  if(s.t==='growth'&&k)b=`<h2>${L('Rekod tumbesaran','Growth record')}</h2><p class="muted nm">${esc(k.name)}</p><form data-form="growth"><div class="two"><div class="f"><label for="w1">${L('Berat (kg)','Weight (kg)')}</label><input id="w1" name="w" type="number" step="0.1" min="1" max="40" required></div><div class="f"><label for="w2">${L('Tinggi (cm)','Height (cm)')}</label><input id="w2" name="h" type="number" step="0.1" min="30" max="130"></div></div><div class="f"><label for="w3">${L('Lilitan kepala (cm, bawah 2 tahun)','Head circumference (cm, under 2 years)')}</label><input id="w3" name="hc" type="number" step="0.1" min="25" max="60"></div><button class="btn wide">${L('Simpan','Save')}</button></form>`;
+  if(s.t==='post'){
+    const Lb=LIB.find(x=>x.id===s.lib),pr=Lb?BROOM[Lb.b]:'all';
+    b=`<h2>${L('Kongsi aktiviti','Share an activity')}</h2><form data-form="post"><div class="f"><label for="p1">${L('Tajuk','Title')}</label><input id="p1" name="title" value="${esc(Lb?tx(Lb.t):'')}" maxlength="120" required></div><div class="two"><div class="f"><label for="p2">${L('Bilik','Room')}</label><select id="p2" name="room"><option value="all">${L('Semua bilik','All rooms')}</option>${RK.map(r=>`<option value="${r}" ${pr===r?'selected':''}>${tx(ROOMS[r])}</option>`).join('')}</select></div><div class="f"><label for="p3">${L('Domain','Domain')}</label><select id="p3" name="d">${Object.keys(DOM).map(d=>`<option value="${d}" ${Lb&&Lb.d===d?'selected':''}>${tx(DOM[d].n)}</option>`).join('')}</select></div></div><div class="f"><label for="p4">${L('Cerita ringkas untuk ibu bapa','A short story for parents')}</label><textarea id="p4" name="body" maxlength="1000" placeholder="${L('Apa yang anak-anak buat dan pelajari hari ini?','What did the children do and learn today?')}"></textarea></div><input type="hidden" name="lib" value="${Lb?Lb.id:''}"><button class="btn wide">${L('Kongsi','Share')}</button></form>`;
+  }
+  if(s.t==='addcode')b=`<h2>${L('Tambah anak','Add a child')}</h2><form data-form="loginParent"><div class="f"><label for="ac1">${L('Kod anak','Child code')}</label><input id="ac1" name="code" maxlength="6" autocomplete="off" required style="text-transform:uppercase;letter-spacing:.2em"></div>${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}<button class="btn wide">${L('Tambah','Add')}</button></form>`;
+  if(s.t==='mock'){
+    const fams=[...new Set(D.kids.map(z=>z.family||z.id))];
+    b=`<h2>👥 ${L('Akaun demo','Demo accounts')}</h2><p class="muted">${esc(cfg().name||'')} · ${L('Tekan untuk masuk terus.','Tap to sign in directly.')}</p>
+    <div class="sec">🏡 ${L('Pengusaha','Operator')}</div><div class="card flat"><div class="li"><div class="grow"><b>${L('Pengusaha','Operator')}</b><div class="muted wn"><b>pengusaha</b> / <b>${esc(ownerPass())}</b></div></div><button class="btn sm" data-a="enterOwner">${L('Masuk','Enter')}</button></div></div>
+    <div class="sec">👩‍🏫 ${L('Guru','Teachers')}<small>${D.staff.length}</small></div><div class="card flat">${D.staff.slice().sort((a,b)=>a.id.localeCompare(b.id)).map(st=>`<div class="li"><div class="grow"><div class="nm" style="font-weight:600">${esc(st.name)}</div><div class="muted wn">${esc(roomName(st.room))} · <b>${esc(staffUser(st))}</b> / <b>${esc(st.pin)}</b></div></div><button class="btn sm" data-a="quickGuru" data-id="${st.id}">${L('Masuk','Enter')}</button></div>`).join('')}</div>
+    <div class="sec">👨‍👩‍👧 ${L('Keluarga','Families')}<small>${fams.length} · ${D.kids.length} ${L('anak','children')}</small></div><div class="card flat">${fams.map(f=>{const ks=D.kids.filter(z=>(z.family||z.id)===f).sort((a,b)=>a.code.localeCompare(b.code));return `<div class="li"><div class="grow"><div class="wn" style="font-weight:600">${esc(ks[0].parent||'-')}</div><div class="muted wn">${L('Kata laluan','Password')}: <b>${esc(parentPass(ks[0]))}</b></div>${ks.map(z=>`<div class="muted wn">${esc(z.emoji)} ${esc(z.name)} · ${ageTxt(z.dob)} · <b>${esc(z.code)}</b></div>`).join('')}</div><button class="btn sm" data-a="quickParent" data-code="${esc(ks[0].code)}">${L('Masuk','Enter')}</button></div>`}).join('')}</div>`;
+  }
+  if(s.t==='install'){
+    b=`<h2>📲 ${L('Pasang Tunas360 di telefon','Install Tunas360 on your phone')}</h2><p>${L('Tunas360 boleh diletakkan di skrin utama telefon seperti aplikasi biasa, dengan ikon sendiri dan paparan skrin penuh.','Tunas360 can sit on your phone\u2019s home screen like a normal app, with its own icon and full-screen view.')}</p>
+    <div class="card flat"><b>🤖 Android (Chrome)</b><ol class="ol"><li>${L('Buka pautan Tunas360 dalam Chrome, bukan di dalam app lain.','Open the Tunas360 link in Chrome, not inside another app.')}</li><li>${L('Tekan menu ⋮ di penjuru kanan atas.','Tap the ⋮ menu at the top right.')}</li><li>${L('Pilih "Tambah ke skrin utama" atau "Pasang aplikasi".','Choose "Add to Home screen" or "Install app".')}</li><li>${L('Tekan "Tambah". Ikon Tunas360 muncul di skrin utama.','Tap "Add". The Tunas360 icon appears on your home screen.')}</li></ol></div>
+    <div class="card flat"><b>🍎 iPhone / iPad (Safari)</b><ol class="ol"><li>${L('Buka pautan Tunas360 dalam Safari.','Open the Tunas360 link in Safari.')}</li><li>${L('Tekan butang Kongsi (petak dengan anak panah ke atas).','Tap the Share button (square with an up arrow).')}</li><li>${L('Pilih "Tambah ke Skrin Utama".','Choose "Add to Home Screen".')}</li><li>${L('Tekan "Tambah" di penjuru kanan atas.','Tap "Add" at the top right.')}</li></ol></div>
+    <p class="muted">${L('Selepas dipasang, Tunas360 dibuka dalam skrin penuh dan masih boleh dibuka walaupun talian lemah.','Once installed, Tunas360 opens full screen and still opens on a weak connection.')}</p>`;
+  }
+  if(s.t==='guide'){
+    const key=tourKey(),steps=TOURS[key];let last=null,html='',i=0;
+    steps.forEach((st,j)=>{const sg=tx(st.st);if(sg!==last){if(last!==null)html+=`</ol><button class="btn sm alt" data-a="tourgo" data-i="${i}">▶ ${L('Tunjukkan peringkat ini','Show this stage')}</button></div>`;html+=`<div class="gstage"><b>${esc(sg)}</b><ol start="${j+1}">`;last=sg;i=j}html+=`<li><b>${esc(tx(st.t))}.</b> ${esc(tx(st.d))}</li>`});
+    html+=`</ol><button class="btn sm alt" data-a="tourgo" data-i="${i}">▶ ${L('Tunjukkan peringkat ini','Show this stage')}</button></div>`;
+    b=`<h2>❓ ${L('Panduan Tunas360','Tunas360 guide')}</h2><p class="muted">${esc(tx(ROLEN[key]))} · ${steps.length} ${L('langkah','steps')}</p>${guideSwitch()}<button class="btn wide" style="margin-top:10px" data-a="tourgo" data-i="0">▶ ${L('Mula panduan dari awal','Start the guide from the beginning')}</button>${html}<p class="muted">${L('Panduan untuk akaun lain muncul selepas anda masuk ke akaun itu.','Guides for other accounts appear after you sign in to that account.')}</p>`;
+  }
+  if(!b){S.sheet=null;return ''}
+  return `<div class="scrim" data-a="close"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${b}<button class="ghost" style="margin-top:12px;width:100%" data-a="close">${L('Tutup','Close')}</button></div></div>`;
+}
+const ASK={
+  delkid:[['Keluarkan anak ini? Catatan lama kekal tetapi tidak dipaparkan.','Remove this child? Old records stay but are no longer shown.'],['Keluarkan','Remove']],
+  newcode:[['Jana kod baharu? Kod lama tidak akan berfungsi lagi untuk ibu bapa.','Create a new code? The old code will stop working for parents.'],['Jana kod','Create code']],
+  delstaff:[['Padam guru ini?','Delete this teacher?'],['Padam','Delete']],
+  delfeed:[['Padam hantaran aktiviti ini?','Delete this activity post?'],['Padam','Delete']],
+  delann:[['Padam hebahan ini?','Delete this notice?'],['Padam','Delete']],
+  resetLocal:[['Padam semua data dalam peranti ini dan muatkan semula data contoh Little Kids Iman?','Erase all data on this device and reload the Little Kids Iman sample data?'],['Set semula','Reset']],
+  importNow:[['Gantikan semua data dengan salinan yang dipilih?','Replace all data with the chosen backup?'],['Pulihkan','Restore']],
+  loadDemo:[['Muatkan data contoh Taska Little Kids Iman ke dalam taska ini?','Load the Taska Little Kids Iman sample data?'],['Muatkan','Load']]
+};
+function confirmHTML(){
+  const c=S.confirm;if(!c)return '';const a=ASK[c.do];
+  return `<div class="scrim top2" data-a="cno"><div class="sheet" role="alertdialog" aria-modal="true"><h2 style="font-size:19px">${esc(tx(a[0]))}</h2><div class="two" style="margin-top:14px"><button class="btn alt" data-a="cno">${L('Batal','Cancel')}</button><button class="btn ${c.do==='loadDemo'||c.do==='newcode'?'':'warn'}" data-a="cyes">${esc(tx(a[1]))}</button></div></div></div>`;
+}
+
+/* ===== guided tour ===== */
+const ROLEN={login:['Skrin log masuk','Sign-in screen'],owner:['Akaun pengusaha','Operator account'],guru:['Akaun guru','Teacher account'],parent:['Akaun ibu bapa','Parent account']};
+const G=(s,o,st,t,d)=>({s:Array.isArray(s)?s:[s],...o,st,t,d});
+const TOURS={
+ login:[
+  G('#app .lang',{},['Peringkat 1: Mula','Stage 1: Getting started'],['Pilih bahasa','Choose a language'],['Tukar antara Bahasa Melayu dan English pada bila-bila masa. Pilihan diingat pada telefon ini.','Switch between Malay and English at any time. The choice is remembered on this phone.']),
+  G('#app .duo [data-a=install]',{},['Peringkat 1: Mula','Stage 1: Getting started'],['Pasang di telefon','Install on your phone'],['Letakkan Tunas360 di skrin utama telefon dengan ikon sendiri, seperti aplikasi biasa.','Put Tunas360 on your phone\u2019s home screen with its own icon, like a normal app.']),
+  G('#app #lu',{},['Peringkat 2: Log masuk','Stage 2: Sign in'],['Nama pengguna','Username'],['Tulis "pengusaha", nama guru (contoh: aina), atau kod anak untuk ibu bapa (contoh: IMAN01).','Type "pengusaha", a teacher\u2019s name (e.g. aina), or the child code for parents (e.g. IMAN01).']),
+  G('#app #lpw',{},['Peringkat 2: Log masuk','Stage 2: Sign in'],['Kata laluan','Password'],['Guru guna PIN. Ibu bapa guna 4 digit terakhir nombor telefon. Tekan Tunjuk untuk melihat apa yang ditaip.','Teachers use their PIN. Parents use the last 4 digits of their phone. Tap Show to see what you typed.']),
+  G(['#app [data-g=demo]','#app [data-g=signin]'],{},['Peringkat 2: Log masuk','Stage 2: Sign in'],['Akaun contoh','Example accounts'],['Tekan Guna pada mana-mana akaun. Nama pengguna dan kata laluan diisi sendiri tanpa perlu menaip.','Tap Use on any account. The username and password fill in without typing.']),
+  G('#app [data-g=signin]',{},['Peringkat 2: Log masuk','Stage 2: Sign in'],['Masuk','Sign in'],['Tekan Masuk. App membuka akaun pengusaha, guru atau ibu bapa mengikut nama pengguna.','Tap Sign in. The app opens the operator, teacher or parent account based on the username.'])
+ ],
+ owner:[
+  G('#nav',{tab:'ringkas'},['Peringkat 1: Kenali skrin','Stage 1: Know the screen'],['Lima tab utama','Five main tabs'],['Ringkasan, Kanak-kanak, Guru, Hebahan dan Tetapan. Tekan untuk bertukar halaman.','Overview, Children, Teachers, Notices and Settings. Tap to switch pages.']),
+  G('#app .tools',{tab:'ringkas'},['Peringkat 1: Kenali skrin','Stage 1: Know the screen'],['Status, bahasa dan keluar','Status, language and log out'],['Titik hijau bermaksud data langsung. Tekan Keluar untuk bertukar ke akaun guru atau ibu bapa.','The green dot means live data. Tap Log out to switch to a teacher or parent account.']),
+  G('#app .stats',{tab:'ringkas'},['Peringkat 2: Pantau hari ini','Stage 2: Monitor today'],['Angka hari ini','Today\u2019s numbers'],['Jumlah anak berdaftar, hadir, masih di taska dan amaran kesihatan, dikemas kini serta-merta.','Children enrolled, present, still on site and health alerts, updated instantly.']),
+  G('#app [data-g=flags]',{tab:'ringkas'},['Peringkat 2: Pantau hari ini','Stage 2: Monitor today'],['Perlu perhatian','Needs attention'],['Suhu 37.5°C ke atas, insiden dan alahan anak yang berada di taska dipaparkan di sini.','Temperatures of 37.5°C and above, incidents and allergies of children on site show here.']),
+  G('#app [data-g=cover]',{tab:'ringkas'},['Peringkat 2: Pantau hari ini','Stage 2: Monitor today'],['Liputan silibus','Syllabus coverage'],['Purata pencapaian setiap subjek: Al-Quran, Sains, Matematik, Sahsiah dan Amali Solat.','Average progress per subject: Quran, Science, Maths, Character and Solat.']),
+  G('#app [data-g=addkid]',{tab:'anak'},['Peringkat 3: Daftar anak','Stage 3: Enrol children'],['Daftar anak baharu','Enrol a new child'],['Isi nama, tarikh lahir, alahan dan ibu bapa. Pilih keluarga yang sama untuk adik-beradik.','Fill in name, birth date, allergies and parent. Choose the same family for siblings.']),
+  G('#app .kid .tag',{tab:'anak'},['Peringkat 3: Daftar anak','Stage 3: Enrol children'],['Kod ibu bapa','Parent code'],['Berikan kod ini kepada ibu bapa. Tekan Salin kod untuk menghantarnya melalui WhatsApp.','Give this code to the parent. Tap Copy code to send it by WhatsApp.']),
+  G('#app [data-a=sheet][data-t=kidview]',{tab:'anak'},['Peringkat 3: Daftar anak','Stage 3: Enrol children'],['Lihat profil anak','View a child\u2019s profile'],['Tekan nama atau Lihat untuk melihat perkembangan, silibus dan garis masa hari ini.','Tap the name or View to see development, syllabus and today\u2019s timeline.']),
+  G('#app [data-g=addstaff]',{tab:'guru'},['Peringkat 4: Urus guru','Stage 4: Manage teachers'],['Tambah guru','Add a teacher'],['Masukkan nama, PIN 4 hingga 6 digit dan bilik utama. Beritahu PIN secara peribadi.','Enter the name, a 4 to 6 digit PIN and main room. Share the PIN privately.']),
+  G('#app form[data-form=ann]',{tab:'hebah'},['Peringkat 5: Hebahan','Stage 5: Notices'],['Hantar hebahan','Send a notice'],['Hebahan muncul serta-merta pada skrin semua guru dan ibu bapa.','Notices appear instantly on every teacher\u2019s and parent\u2019s screen.']),
+  G('#app [data-g=guidecard]',{tab:'tetap'},['Peringkat 6: Tetapan','Stage 6: Settings'],['Hidup atau matikan panduan','Turn the guide on or off'],['Panduan ini boleh dimatikan di sini, atau melalui butang Panduan di bawah setiap halaman.','You can turn this guide off here, or with the Guide button at the bottom of every page.']),
+  G('#app [data-a=togglemock]',{tab:'tetap'},['Peringkat 6: Tetapan','Stage 6: Settings'],['Sembunyikan akaun demo','Hide demo accounts'],['Selepas latihan, sembunyikan senarai akaun demo supaya PIN dan kod tidak kelihatan.','After training, hide the demo account list so PINs and codes are not visible.'])
+ ],
+ guru:[
+  G('#nav',{tab:'harian'},['Peringkat 1: Kenali skrin','Stage 1: Know the screen'],['Lima tab guru','Five teacher tabs'],['Harian, Perkembangan, Kesihatan, Silibus dan Mesej.','Daily, Development, Health, Syllabus and Messages.']),
+  G('#app .chips',{tab:'harian'},['Peringkat 2: Rutin harian','Stage 2: Daily routine'],['Pilih bilik','Choose a room'],['Tapis senarai anak mengikut bilik Bayi, Todler atau Prasekolah.','Filter children by Baby, Toddler or Preschool room.']),
+  G(['#app [data-a=checkin]','#app .kid'],{tab:'harian'},['Peringkat 2: Rutin harian','Stage 2: Daily routine'],['Daftar masuk','Check in'],['Tekan Daftar masuk semasa anak tiba. Ibu bapa nampak masa itu serta-merta.','Tap Check in when the child arrives. Parents see the time instantly.']),
+  G('#app .qlog',{tab:'harian'},['Peringkat 2: Rutin harian','Stage 2: Daily routine'],['Catatan pantas','Quick entries'],['Catat makan, susu, tidur, lampin, suhu, ubat, mood, insiden dan nota dengan satu tekan.','Record meals, milk, naps, diapers, temperature, medicine, mood, incidents and notes in one tap.']),
+  G(['#app [data-t=checkout]','#app .kid'],{tab:'harian'},['Peringkat 2: Rutin harian','Stage 2: Daily routine'],['Daftar keluar','Check out'],['Semasa anak pulang, tekan Daftar keluar dan tulis nama orang yang mengambil.','When the child leaves, tap Check out and write who picked them up.']),
+  G('#app .ringwrap',{tab:'kembang'},['Peringkat 3: Perkembangan','Stage 3: Development'],['Cincin perkembangan','Development ring'],['Enam warna untuk enam domain. Pilih anak di atas untuk melihat cincinnya.','Six colours for six domains. Pick a child above to see their ring.']),
+  G('#app .tri',{tab:'kembang'},['Peringkat 3: Perkembangan','Stage 3: Development'],['Nilai kemahiran','Assess a skill'],['Tandakan Belum, Sedang berkembang atau Sudah boleh. Ibu bapa terus nampak hasilnya.','Mark Not yet, Emerging or Achieved. Parents see it straight away.']),
+  G('#app [data-g=growth]',{tab:'sihat'},['Peringkat 4: Kesihatan','Stage 4: Health'],['Rekod tumbesaran','Growth record'],['Masukkan berat, tinggi dan lilitan kepala. Carta dilukis secara automatik.','Enter weight, height and head size. The chart draws itself.']),
+  G('#app .vx',{tab:'sihat'},['Peringkat 4: Kesihatan','Stage 4: Health'],['Imunisasi','Immunisation'],['Tandakan vaksin yang telah diambil mengikut Buku Rekod Kesihatan anak.','Tick vaccines given according to the child\u2019s health record book.']),
+  G('#app .seg',{tab:'belajar',sub:'silibus'},['Peringkat 5: Silibus','Stage 5: Syllabus'],['Tiga bahagian pembelajaran','Three learning sections'],['Silibus untuk penilaian, Amali Solat untuk latihan, dan Aktiviti untuk dikongsi dengan ibu bapa.','Syllabus for assessment, Solat for practice, and Activities to share with parents.']),
+  G('#app [data-g=subj]',{tab:'belajar',sub:'silibus',subj:'Q'},['Peringkat 5: Silibus','Stage 5: Syllabus'],['Lima subjek','Five subjects'],['Al-Quran & Iqra\u2019, Sains & Teknologi, Matematik, Sahsiah dan Amali Solat.','Quran & Iqra\u2019, Science & Technology, Maths, Character and Solat Practice.']),
+  G(['#app form[data-form=qr]','#app [data-g=subj]'],{tab:'belajar',sub:'silibus',subj:'Q'},['Peringkat 5: Silibus','Stage 5: Syllabus'],['Rekod bacaan Iqra\u2019','Record Iqra\u2019 reading'],['Pilih buku Iqra\u2019 dan muka surat terkini, kemudian tekan Simpan bacaan.','Choose the Iqra\u2019 book and latest page, then tap Save reading.']),
+  G('#app .player',{tab:'belajar',sub:'solat'},['Peringkat 5: Silibus','Stage 5: Syllabus'],['Panduan amali solat','Solat practice guide'],['Tunjukkan setiap langkah wuduk dan solat kepada anak, kemudian nilai di Rekod amali.','Show each wudhu and solat step to the children, then assess under Practice record.']),
+  G('#app [data-t=post][data-lib]',{tab:'belajar',sub:'bank'},['Peringkat 5: Silibus','Stage 5: Syllabus'],['Kongsi aktiviti','Share an activity'],['Pilih aktiviti daripada bank dan kongsikan dengan ibu bapa bilik itu.','Pick an activity from the bank and share it with that room\u2019s parents.']),
+  G('#app form[data-form=msg]',{tab:'mesej'},['Peringkat 6: Mesej','Stage 6: Messages'],['Mesej ibu bapa','Message parents'],['Pilih anak dan berbual terus dengan ibu bapanya.','Pick a child and chat directly with the parent.'])
+ ],
+ parent:[
+  G('#nav',{tab:'anak'},['Peringkat 1: Kenali skrin','Stage 1: Know the screen'],['Lima tab ibu bapa','Five parent tabs'],['Hari ini, Perkembangan, Kesihatan, Pembelajaran dan Mesej.','Today, Development, Health, Learning and Messages.']),
+  G(['#app [data-a=pick]','#app .top'],{tab:'anak'},['Peringkat 1: Kenali skrin','Stage 1: Know the screen'],['Pilih anak','Choose a child'],['Jika ada adik-beradik, tekan nama untuk bertukar antara anak.','With siblings, tap a name to switch between children.']),
+  G('#app .stats',{tab:'anak'},['Peringkat 2: Hari anak','Stage 2: Your child\u2019s day'],['Ringkasan hari ini','Today\u2019s summary'],['Bilangan makan, susu, tidur dan mood terkini anak.','Meals, milk, naps and your child\u2019s latest mood.']),
+  G('#app .tl',{tab:'anak'},['Peringkat 2: Hari anak','Stage 2: Your child\u2019s day'],['Garis masa langsung','Live timeline'],['Setiap catatan guru muncul di sini serta-merta. Amaran ditanda merah.','Every teacher entry appears here instantly. Alerts are marked in red.']),
+  G('#app [data-t=home]',{tab:'anak'},['Peringkat 2: Hari anak','Stage 2: Your child\u2019s day'],['Nota dari rumah','Note from home'],['Beritahu guru tentang tidur malam, sarapan dan ubat yang dibawa.','Tell the teacher about last night\u2019s sleep, breakfast and medicine sent.']),
+  G('#app .ringwrap',{tab:'kembang'},['Peringkat 3: Perkembangan & kesihatan','Stage 3: Development & health'],['Perkembangan anak','Your child\u2019s development'],['Lihat pencapaian enam domain dan cadangan "Cuba di rumah" untuk kemahiran yang belum dicapai.','See the six domains and "Try at home" ideas for skills not yet achieved.']),
+  G('#app [data-g=growth]',{tab:'sihat'},['Peringkat 3: Perkembangan & kesihatan','Stage 3: Development & health'],['Tumbesaran & imunisasi','Growth & immunisation'],['Carta berat dan tinggi, rekod imunisasi, suhu dan ubat anak.','Weight and height chart, immunisation, temperature and medicine records.']),
+  G('#app [data-g=subj]',{tab:'belajar',sub:'silibus'},['Peringkat 4: Pembelajaran','Stage 4: Learning'],['Kemajuan silibus','Syllabus progress'],['Lihat status setiap subjek dan aktiviti "Di rumah" untuk membantu anak.','See each subject\u2019s status and "At home" activities to help your child.']),
+  G('#app .player',{tab:'belajar',sub:'solat'},['Peringkat 4: Pembelajaran','Stage 4: Learning'],['Latih solat di rumah','Practise solat at home'],['Gunakan panduan langkah demi langkah ini bersama anak di rumah.','Use this step-by-step guide with your child at home.']),
+  G('#app form[data-form=msg]',{tab:'mesej'},['Peringkat 5: Mesej','Stage 5: Messages'],['Mesej guru','Message the teacher'],['Tanya atau maklumkan apa-apa kepada guru anak terus dari sini.','Ask or tell your child\u2019s teacher anything directly from here.'])
+ ]
+};
+const guideOn=()=>store.get('guide',true);
+const tourKey=()=>S.role||'login';
+const guideSwitch=()=>`<button class="switch ${guideOn()?'on':''}" data-a="guidetoggle" role="switch" aria-checked="${guideOn()}"><i></i><span class="grow"><b>${L('Panduan dalam app','In-app guide')}</b><div class="muted">${guideOn()?L('Hidup: panduan muncul kali pertama setiap akaun dibuka','On: the guide appears the first time each account opens'):L('Mati: panduan tidak akan muncul','Off: the guide will not appear')}</div></span></button>`;
+function tourEl(st){for(const q of st.s){const e=document.querySelector(q);if(e&&e.getClientRects().length)return e}return null}
+function startTour(i=0){S.sheet=null;S.confirm=null;S.tour={key:tourKey(),i};applyStep()}
+function endTour(){S.tour=null;$('#tour').innerHTML='';render()}
+function applyStep(){
+  const st=TOURS[S.tour.key][S.tour.i];if(!st){return endTour()}
+  if(S.role){if(st.tab&&S.tab!==st.tab){S.tab=st.tab;S.band=null}if(st.sub)S.sub=st.sub;if(st.subj)S.subj=st.subj}
+  render();
+  const el=tourEl(st);if(el){const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-260)window.scrollBy(0,r.top-Math.max(80,innerHeight*.22))}
+  requestAnimationFrame(drawTour);
+}
+function drawTour(){
+  const box=$('#tour');if(!S.tour||S.tour.key!==tourKey()){if(S.tour)S.tour=null;box.innerHTML='';return}
+  const steps=TOURS[S.tour.key],i=S.tour.i,st=steps[i],el=tourEl(st),vh=innerHeight;let spot,place;
+  if(el){const r=el.getBoundingClientRect(),p=6;spot=`<div class="tspot" style="top:${r.top-p}px;left:${Math.max(4,r.left-p)}px;width:${Math.min(innerWidth-8,r.width+p*2)}px;height:${r.height+p*2}px"></div>`;
+    place=(vh-r.bottom>r.top)?`top:${Math.min(vh-240,r.bottom+14)}px`:`bottom:${Math.min(vh-240,vh-r.top+14)}px`}
+  else{spot='<div class="tdim"></div>';place='top:30%'}
+  const last=i===steps.length-1;
+  box.innerHTML=spot+`<div class="tcard" style="${place}" role="dialog" aria-label="${esc(tx(st.t))}"><div class="stg"><b>${esc(tx(st.st))}</b><span>${i+1} / ${steps.length}</span></div><div class="tprog"><i style="width:${(i+1)/steps.length*100}%"></i></div><h3>${esc(tx(st.t))}</h3><p>${esc(tx(st.d))}</p><div class="tb"><button class="btn alt" data-a="tprev" ${i===0?'disabled':''}>‹ ${L('Sebelum','Back')}</button><button class="btn" data-a="tnext">${last?L('Selesai','Done'):L('Seterusnya','Next')+' ›'}</button></div><div class="tl3"><button data-a="tend">${L('Tutup panduan','Close guide')}</button><button data-a="toff">${L('Matikan panduan','Turn guide off')}</button></div></div>`;
+}
+let tourRaf=0;const tourRedraw=()=>{if(!S.tour||tourRaf)return;tourRaf=requestAnimationFrame(()=>{tourRaf=0;drawTour()})};
+window.addEventListener('scroll',tourRedraw,{passive:true});window.addEventListener('resize',tourRedraw);
+function guideHooks(){
+  const fb=$('#fabbox');
+  fb.innerHTML=(guideOn()&&!S.tour&&MODE!=='loading')?`<button class="fab ${S.role?'':'lo'}" data-a="sheet" data-t="guide" aria-label="${L('Panduan','Guide')}" title="${L('Panduan','Guide')}">?</button>`:'';
+  if(S.tour){requestAnimationFrame(drawTour);return}
+  if(MODE==='loading'||!guideOn()||S.sheet||S.confirm)return;
+  const k='seen_'+tourKey();if(store.get(k,false))return;store.set(k,true);setTimeout(()=>{if(!S.tour&&!S.sheet)startTour(0)},350);
+}
+
+/* ===== render ===== */
+const foot=()=>`<div class="foot"><button data-a="install">📲 ${L('Pasang app di telefon','Install the app on your phone')}</button><button data-a="sheet" data-t="guide">❓ ${L('Panduan','Guide')}: ${guideOn()?L('Hidup','On'):L('Mati','Off')}</button><div>Tunas360 · ${L('Dibangunkan oleh','Developed by')} Ir. Ts. Dr. Muhammad Hafiz HASSAN · Universiti Sains Malaysia</div></div>`;
+function render(){
+  document.documentElement.lang=S.lang==='en'?'en':'ms';
+  $('#bandTxt').innerHTML=L('Pusat Pengajian Kejuruteraan Mekanik<span>Kampus Kejuruteraan, 14300 Nibong Tebal, Pulau Pinang</span>','School of Mechanical Engineering<span>Engineering Campus, 14300 Nibong Tebal, Penang</span>');
+  $('#bandRole').textContent=L('Pembangun aplikasi','App developer');
+  const app=$('#app'),nav=$('#nav'),layer=$('#layer');
+  if(MODE==='loading'){app.innerHTML=`<div class="empty" style="padding-top:80px">${MARK(56)}<p style="text-align:center">${L('Menyambung ke data taska…','Connecting to taska data…')}</p></div>`;nav.hidden=true;layer.innerHTML='';return}
+  if(S.role==='guru'&&!meStaff()){S.role=null;store.set('role',null)}
+  if(!S.role){app.innerHTML=screenLogin()+foot();nav.hidden=true;layer.innerHTML=sheetHTML()+confirmHTML();guideHooks();return}
+  const tabs=TABS[S.role];if(!S.tab||!tabs.find(t=>t[0]===S.tab))S.tab=tabs[0][0];
+  const ci=$('form[data-form=msg] input'),civ=ci?ci.value:'',cif=!!ci&&document.activeElement===ci;
+  const ch=$('#chat'),stick=ch?ch.scrollTop+ch.clientHeight>=ch.scrollHeight-20:true;
+  const sh=$('.sheet'),shTop=sh?sh.scrollTop:0;
+  app.innerHTML=(S.role==='owner'?scrOwner():S.role==='guru'?scrGuru():scrParent())+foot();
+  nav.hidden=false;nav.innerHTML='<div>'+tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-k="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}><span>${t[1]}</span>${tx(t[2])}</button>`).join('')+'</div>';
+  layer.innerHTML=sheetHTML()+confirmHTML();
+  const sh2=$('.sheet');if(sh2&&shTop)sh2.scrollTop=shTop;
+  const c=$('#chat');if(c&&stick)c.scrollTop=c.scrollHeight;
+  const ci2=$('form[data-form=msg] input');if(ci2&&civ)ci2.value=civ;if(ci2&&cif)ci2.focus({preventScroll:true});
+  guideHooks();
+}
+function openSheet(o){S.sheet=o;S.err='';render();const f=$('.sheet input:not([type=hidden]):not([type=checkbox]),.sheet select');if(f&&!['day','kidview','mock','install','guide'].includes(o.t))setTimeout(()=>{try{f.focus({preventScroll:true})}catch(_){}},30)}
+function familyCodes(k){return D.kids.filter(z=>k.family&&z.family===k.family).map(z=>(z.code||'').toUpperCase()).concat([(k.code||'').toUpperCase()])}
+function loginParent(k){const wasParent=S.role==='parent';familyCodes(k).forEach(c=>{if(c&&!S.codes.includes(c))S.codes.push(c)});Object.assign(S,{role:'parent',kid:k.id,err:'',sheet:null,loginRole:null});if(!wasParent){S.tab=null;S.sub='silibus'}store.set('role','parent');store.set('codes',S.codes);toast(L('Selamat datang, ','Welcome, ')+(k.parent||L('ibu bapa','parent')))}
+function loginGuru(s){Object.assign(S,{role:'guru',staff:s.id,err:'',tab:null,room:null,loginRole:null,sheet:null,sub:'silibus',kid:null});store.set('role','guru');store.set('staff',s.id)}
+
+/* ===== events ===== */
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
+  if(a==='close'){if(el.classList.contains('scrim')&&e.target!==el)return;S.sheet=null;S.err='';return render()}
+  if(a==='cno'){if(el.classList.contains('scrim')&&e.target!==el)return;S.confirm=null;return render()}
+  if(a==='vax')return;
+  if(a==='fill'){S.lu=el.dataset.u;S.lp=el.dataset.p;S.err='';S.sheet=null;render();const b=$('#app [data-g=signin]');if(b){b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}toast(L('Diisi. Tekan Masuk.','Filled in. Tap Sign in.'));return}
+  if(a==='showpw'){S.pwShow=!S.pwShow;return render()}
+  if(a==='tnext'){if(S.tour.i>=TOURS[S.tour.key].length-1){toast(L('Panduan selesai. Buka semula melalui butang ?','Guide finished. Reopen it with the ? button'));return endTour()}S.tour.i++;return applyStep()}
+  if(a==='tprev'){S.tour.i=Math.max(0,S.tour.i-1);return applyStep()}
+  if(a==='tend')return endTour();
+  if(a==='toff'){store.set('guide',false);toast(L('Panduan dimatikan. Hidupkan semula melalui butang Panduan di bawah halaman.','Guide turned off. Turn it back on with the Guide button at the bottom of the page.'));return endTour()}
+  if(a==='tourgo'){S.sheet=null;return startTour(+el.dataset.i||0)}
+  if(a==='guidetoggle'){const on=!guideOn();store.set('guide',on);if(on)['login','owner','guru','parent'].forEach(r=>store.set('seen_'+r,false));toast(on?L('Panduan dihidupkan','Guide turned on'):L('Panduan dimatikan','Guide turned off'));return render()}
+  if(a==='lang'){S.lang=el.dataset.l;store.set('lang',S.lang);return render()}
+  if(a==='install'){if(deferredInstall){try{deferredInstall.prompt();await deferredInstall.userChoice}catch(_){}deferredInstall=null;return}return openSheet({t:'install'})}
+  if(a==='lrole'){S.loginRole=S.loginRole===el.dataset.k?null:el.dataset.k;S.err='';return render()}
+  if(a==='enterOwner'){if(!CAN_OWNER){S.sheet=null;S.loginRole='owner';S.err=L('Akaun ini bukan pemilik atau editor halaman. Minta pengusaha berkongsi akses Editor.','This account is not the page owner or an editor. Ask the operator to share Editor access.');return render()}Object.assign(S,{role:'owner',tab:null,err:'',sheet:null});store.set('role','owner');return render()}
+  if(a==='quickGuru'){const s=D.staff.find(x=>x.id===el.dataset.id);if(s){loginGuru(s);window.scrollTo(0,0)}return render()}
+  if(a==='quickParent'){const k=D.kids.find(x=>x.code===el.dataset.code);if(k){S.codes=[];loginParent(k);window.scrollTo(0,0)}return render()}
+  if(a==='logout'){S.tour=null;Object.assign(S,{role:null,tab:null,staff:null,codes:[],kid:null,band:null,room:null,lib:'all',loginRole:null,sheet:null,confirm:null,err:'',sub:'silibus',step:0});store.set('role',null);store.set('staff',null);store.set('codes',[]);window.scrollTo(0,0);return render()}
+  if(a==='tab'){if(S.tab!==el.dataset.k){S.tab=el.dataset.k;S.band=null;window.scrollTo(0,0)}return render()}
+  if(a==='pick'){S.kid=el.dataset.id;S.band=null;return render()}
+  if(a==='band'){S.band=el.dataset.k;return render()}
+  if(a==='lib'){S.lib=el.dataset.k;return render()}
+  if(a==='room'){S.room=el.dataset.r;return render()}
+  if(a==='sub'){S.sub=el.dataset.k==='aktiviti'?'bank':el.dataset.k;window.scrollTo(0,0);return render()}
+  if(a==='subj'){S.subj=el.dataset.k;return render()}
+  if(a==='track'){S.track=el.dataset.k;S.step=0;return render()}
+  if(a==='step'){const n=(S.track==='wuduk'?WUDUK:SOLAT).length;S.step=Math.max(0,Math.min(n-1,S.step+(+el.dataset.d)));return render()}
+  if(a==='hij'){S.hij=!S.hij;return render()}
+  if(a==='sheet'){return openSheet({t:el.dataset.t,id:el.dataset.id||null,q:el.dataset.q||null,lib:el.dataset.lib||null})}
+  if(a==='ask'){S.confirm={do:el.dataset.do,id:el.dataset.id||null};return render()}
+  if(a==='export'){exportData();return}
+  if(a==='import'){const f=$('#impfile');if(f){f.value='';f.click()}return}
+  if(a==='copy'){const v=el.dataset.v;try{await navigator.clipboard.writeText(v);toast(L('Kod disalin: ','Code copied: ')+v)}catch(_){toast(L('Kod: ','Code: ')+v)}return}
+  if(busy)return;
+  if(a==='togglemock'){busy=true;const c=cfg();const {id,...rest}=c;await safe(api.set('config','main',{...rest,mock:!c.mock}),!c.mock?L('Senarai akaun demo dipaparkan','Demo account list shown'):L('Senarai akaun demo disembunyikan','Demo account list hidden'));busy=false;return render()}
+  if(a==='checkin'){const id=el.dataset.id,d=today();if(attOf(id))return;busy=true;el.disabled=true;await safe(api.set('att',d+'_'+id,{kid:id,day:d,in:Date.now(),by:myName()}),L('Daftar masuk direkod','Check-in recorded'));busy=false;return render()}
+  if(a==='ms'||a==='sb'){const k=S.kid;if(!k||S.role==='parent')return;busy=true;const c=a;const cur={...(c==='ms'?((mapDoc('ms',k)||{}).m||{}):sbOf(k))};cur[el.dataset.k]={s:el.dataset.s,at:Date.now(),by:myName()};await safe(api.set(c,k,{kid:k,m:cur}));busy=false;return render()}
+  if(a==='cyes'){
+    const c=S.confirm;S.confirm=null;if(!c)return render();busy=true;
+    if(c.do==='delkid'){S.sheet=null;await safe(api.del('kids',c.id),L('Anak dikeluarkan','Child removed'))}
+    if(c.do==='newcode'){S.sheet=null;const nc=code6();await safe(api.patch('kids',c.id,{code:nc}),L('Kod baharu: ','New code: ')+nc)}
+    if(c.do==='delstaff'){S.sheet=null;await safe(api.del('staff',c.id),L('Guru dipadam','Teacher deleted'))}
+    if(c.do==='delfeed')await safe(api.del('feed',c.id),L('Hantaran dipadam','Post deleted'));
+    if(c.do==='delann')await safe(api.del('ann',c.id),L('Hebahan dipadam','Notice deleted'));
+    if(c.do==='loadDemo')await seedLive();
+    if(c.do==='resetLocal'){const d=demoData();COLLS.forEach(k=>D[k]=d[k]||[]);persist();toast(L('Data contoh dimuatkan semula','Sample data reloaded'))}
+    if(c.do==='importNow'&&PENDING){await restoreData(PENDING);PENDING=null}
+    busy=false;return render();
+  }
+});
+document.addEventListener('change',async e=>{
+  const el=e.target;if(!el.matches||!el.matches('input[data-a=vax]'))return;
+  const kid=el.dataset.kid,key=el.dataset.k;
+  el.disabled=true;
+  const cur={...vaxOf(kid)};if(el.checked)cur[key]=dayStr();else delete cur[key];
+  const legacy=D.vax.find(r=>r.id===kid+'_'+key);
+  const ok=await safe(api.set('vax',kid,{kid,d:cur}));
+  if(ok&&legacy&&!el.checked)await safe(api.del('vax',legacy.id));
+  el.disabled=false;
+});
+document.addEventListener('submit',async e=>{
+  const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();
+  if(busy)return;
+  const v=Object.fromEntries(new FormData(f).entries()),t=f.dataset.form,now=Date.now(),by=myName();
+  const str=x=>String(x||'').trim();
+  if(t==='login'){
+    const u=str(v.u),p=str(v.p),ul=u.toLowerCase();S.lu=u;S.lp=p;
+    const bad=()=>{S.err=L('Nama pengguna atau kata laluan tidak tepat.','Incorrect username or password.');render()};
+    if(ul==='pengusaha'){if(p!==ownerPass())return bad();S.lu='';S.lp='';Object.assign(S,{role:'owner',tab:null,err:'',sheet:null});store.set('role','owner');return render()}
+    const st=D.staff.find(x=>staffUser(x)===ul);if(st){if(String(st.pin)!==p)return bad();S.lu='';S.lp='';loginGuru(st);return render()}
+    const k=D.kids.find(x=>String(x.code||'').toUpperCase()===u.toUpperCase());if(k){if(parentPass(k)!==p)return bad();S.lu='';S.lp='';S.codes=[];loginParent(k);return render()}
+    return bad();
+  }
+  if(t==='loginGuru'){const s=D.staff.find(x=>x.id===v.id);if(!s||String(s.pin)!==str(v.pin)){S.err=L('PIN tidak tepat.','Incorrect PIN.');return render()}loginGuru(s);return render()}
+  if(t==='loginParent'){const c=str(v.code).toUpperCase();const k=D.kids.find(x=>(x.code||'').toUpperCase()===c);if(!k){S.err=L('Kod tidak dijumpai. Semak semula dengan taska.','Code not found. Please check with the taska.');return render()}loginParent(k);return render()}
+  const btn=f.querySelector('button');busy=true;if(btn)btn.disabled=true;
+  const fin=()=>{busy=false;render()};
+  if(t==='kid'){const id=S.sheet.id||uid(),old=(S.sheet.id&&kidById(id))||{};const data={name:str(v.name),dob:v.dob,gender:v.gender,room:v.room||roomFor(v.dob),emoji:v.emoji,allergy:str(v.allergy),med:str(v.med),parent:str(v.parent),phone:str(v.phone),family:v.family||old.family||('F'+uid().slice(0,5).toUpperCase()),code:old.code||code6(),created:old.created||now};
+    const ok=await safe(api.set('kids',id,data),S.sheet.id?L('Perubahan disimpan','Changes saved'):L('Didaftarkan. Kod ibu bapa: ','Enrolled. Parent code: ')+data.code);if(ok)S.sheet=null;return fin()}
+  if(t==='staff'){const pin=str(v.pin);const nu=str(v.user).toLowerCase();const cand={name:str(v.name),user:nu};const clash=D.staff.find(x=>x.id!==S.sheet.id&&(x.name.toLowerCase()===str(v.name).toLowerCase()||staffUser(x)===staffUser(cand)));if(clash){busy=false;if(btn)btn.disabled=false;toast(L('Nama atau nama pengguna guru ini sudah wujud.','This teacher name or username already exists.'));return}
+    const ok=await safe(api.set('staff',S.sheet.id||uid(),{name:str(v.name),user:nu,pin,room:v.room}),L('Guru disimpan','Teacher saved'));if(ok)S.sheet=null;return fin()}
+  if(t==='log'){const kid=S.sheet.id,q=f.dataset.q;const ok=await safe(api.add('logs',{kid,type:q,val:str(v.val),note:str(v.note),at:now,day:today(),by}),tx(LOGT[q].n)+L(' direkod',' recorded'));if(ok)S.sheet=null;return fin()}
+  if(t==='checkout'){const kid=S.sheet.id;const ok=await safe(api.patch('att',today()+'_'+kid,{out:now,pickup:str(v.pickup),outBy:by}),L('Daftar keluar direkod','Check-out recorded'));if(ok)S.sheet=null;return fin()}
+  if(t==='home'){const kid=S.sheet.id,k=kidById(kid);if(!v.ht&&!v.hs&&!str(v.hu)&&!str(v.note)){busy=false;if(btn)btn.disabled=false;toast(L('Isi sekurang-kurangnya satu ruang.','Fill in at least one field.'));return}
+    const ok=await safe(api.add('logs',{kid,type:'rumah',val:'',ht:v.ht||'',hs:v.hs||'',hu:str(v.hu),note:str(v.note),at:now,day:today(),by:(k&&k.parent)||L('Ibu bapa','Parent')}),L('Nota dihantar kepada guru','Note sent to teacher'));if(ok)S.sheet=null;return fin()}
+  if(t==='growth'){const kid=S.sheet.id||S.kid;const ok=await safe(api.add('growth',{kid,at:now,w:+v.w||null,h:+v.h||null,hc:+v.hc||null,by}),L('Ukuran disimpan','Measurement saved'));if(ok)S.sheet=null;return fin()}
+  if(t==='qr'){const kid=S.kid;await safe(api.set('qr',kid,{kid,book:+v.book,page:+v.page,at:now,by}),L('Bacaan Iqra\u2019 disimpan','Iqra\u2019 reading saved'));return fin()}
+  if(t==='post'){const ok=await safe(api.add('feed',{title:str(v.title),body:str(v.body),room:v.room||'all',d:v.d,lib:v.lib||'',at:now,by}),L('Aktiviti dikongsi dengan ibu bapa','Activity shared with parents'));if(ok)S.sheet=null;return fin()}
+  if(t==='ann'){const ok=await safe(api.add('ann',{title:str(v.title),body:str(v.body),at:now}),L('Hebahan dihantar','Notice sent'));if(ok)f.reset();return fin()}
+  if(t==='cfg'){const {id,...rest}=cfg();await safe(api.set('config','main',{...rest,name:str(v.name),ownerPass:str(v.ownerPass)||ownerPass()}),L('Disimpan','Saved'));return fin()}
+  if(t==='msg'){const kid=S.kid,text=str(v.text);if(!text){busy=false;if(btn)btn.disabled=false;return}const k=kidById(kid);const inp=f.querySelector('input');
+    const ok=await safe(api.add('msgs',{kid,from:S.role==='parent'?'ibubapa':'guru',name:S.role==='parent'?((k&&k.parent)||L('Ibu bapa','Parent')):by,text,at:now}));
+    if(ok&&inp){inp.value=''}busy=false;render();const ni=$('form[data-form=msg] input');if(ni){ni.value=ok?'':text;ni.focus({preventScroll:true})}return}
+  fin();
+});
+let PENDING=null;
+function exportData(){
+  const out={app:'Tunas360',v:1,at:new Date().toISOString(),data:{}};COLLS.forEach(c=>out.data[c]=D[c]);
+  const blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=u;a.download='tunas360-salinan-'+dayStr()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+  toast(L('Salinan dimuat turun','Backup downloaded'));
+}
+async function restoreData(obj){
+  try{
+    if(DB){for(const c of COLLS){for(const r of (obj[c]||[])){const {id,...rest}=r;await DB.collection(c).doc(String(id)).set(rest)}}}
+    else{COLLS.forEach(c=>D[c]=Array.isArray(obj[c])?obj[c]:[]);persist()}
+    toast(L('Salinan dipulihkan','Backup restored'))
+  }catch(e){toast(L('Gagal memulihkan salinan','Could not restore the backup'))}
+}
+document.addEventListener('change',e=>{
+  const el=e.target;if(el.id!=='impfile'||!el.files||!el.files[0])return;
+  const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(!j||j.app!=='Tunas360'||!j.data||!Array.isArray(j.data.kids))throw 0;PENDING=j.data;S.confirm={do:'importNow'};render()}catch(_){toast(L('Fail ini bukan salinan Tunas360.','This file is not a Tunas360 backup.'))}};fr.readAsText(el.files[0]);
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='lu')S.lu=t.value;if(t.id==='lpw')S.lp=t.value});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.tour){endTour();return}if(S.confirm){S.confirm=null;render()}else if(S.sheet){S.sheet=null;render()}});
+
+async function seedLive(){
+  const snap=demoData();
+  try{for(const c of COLLS){for(const r of (snap[c]||[])){const {id,...rest}=r;await DB.collection(c).doc(id).set(rest)}}toast(L('Data contoh dimuatkan','Sample data loaded'))}
+  catch(e){toast(L('Gagal muat data contoh','Could not load sample data'))}
+}
+
+/* ===== boot ===== */
+function loadScript(src){return new Promise((ok,no)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t)})}
+function startLocal(){
+  MODE='local';let d=null;
+  try{d=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(_){d=null}
+  if(!d||!Array.isArray(d.kids)){d=demoData();COLLS.forEach(c=>D[c]=d[c]||[]);persist()}
+  else COLLS.forEach(c=>D[c]=Array.isArray(d[c])?d[c]:[]);
+}
+(async function boot(){
+  render();
+  const fc=window.TUNAS_FIREBASE;
+  if(fc&&fc.apiKey&&fc.projectId){
+    try{
+      const V='10.12.2';
+      await loadScript('https://www.gstatic.com/firebasejs/'+V+'/firebase-app-compat.js');
+      await loadScript('https://www.gstatic.com/firebasejs/'+V+'/firebase-firestore-compat.js');
+      if(!firebase.apps.length)firebase.initializeApp(fc);
+      DB=firebase.firestore();try{DB.settings({ignoreUndefinedProperties:true})}catch(_){}CAN_OWNER=true;subscribe();render();return;
+    }catch(e){console.warn('Firebase gagal, guna storan peranti',e);DB=null}
+  }
+  startLocal();render();
+})();
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>

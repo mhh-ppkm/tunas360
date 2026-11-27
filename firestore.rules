@@ -1,0 +1,12 @@
+rules_version = '2';
+// Peraturan asas Tunas360.
+// AMARAN: sesiapa yang ada pautan app boleh membaca dan menulis data.
+// Sesuai untuk percubaan dan latihan. Sebelum menyimpan data sebenar kanak-kanak,
+// tambah Firebase Authentication dan ketatkan peraturan ini.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{collection}/{doc} {
+      allow read, write: if collection in ['kids','staff','att','logs','ms','growth','vax','feed','msgs','ann','config','sb','qr'];
+    }
+  }
+}
